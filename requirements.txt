@@ -1,0 +1,9 @@
+PySide6>=6.6
+numpy
+imageio-ffmpeg
+psutil
+onnxruntime
+tokenizers
+certifi
+opencv-python-headless
+faster-whisper

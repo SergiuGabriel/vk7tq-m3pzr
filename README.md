@@ -1,1 +1,3 @@
-# vk7tq-m3pzr
+MoneyMakingMachine
+
+Downloads: see Releases.
