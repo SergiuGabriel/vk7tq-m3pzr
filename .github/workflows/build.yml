@@ -10,7 +10,7 @@ env:
   PYI: >-
     pyinstaller --noconfirm --windowed --name MoneyMakingMachine --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
     --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick
-    --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets
+    --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg
 jobs:
   mac:
     strategy:
@@ -53,6 +53,7 @@ jobs:
           python tools/resolve_check.pyc
           python tools/teaser_check.pyc
           python tools/longfilm_check.pyc
+          python tools/ui_click_check.pyc
       - run: python make_icons.pyc
       - run: ${{ env.PYI }} $MLX_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
       - name: Check bundled FFmpeg and ad-hoc sign
@@ -95,6 +96,7 @@ jobs:
           python tools/resolve_check.pyc
           python tools/teaser_check.pyc
           python tools/longfilm_check.pyc
+          python tools/ui_click_check.pyc
       - run: python make_icons.pyc
       - run: ${{ env.PYI }} --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" main.py
       - uses: actions/upload-artifact@v4
