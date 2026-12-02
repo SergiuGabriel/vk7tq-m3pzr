@@ -44,6 +44,7 @@ jobs:
           python tools/daymap_check.pyc
           python tools/party_check.pyc
           python tools/order_check.pyc
+          python tools/director_split_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/daymodel_check.pyc
@@ -87,6 +88,7 @@ jobs:
           python tools/daymap_check.pyc
           python tools/party_check.pyc
           python tools/order_check.pyc
+          python tools/director_split_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/daymodel_check.pyc
@@ -121,6 +123,7 @@ jobs:
           tag_name: ${{ steps.v.outputs.ver }}
           name: MoneyMakingMachine ${{ steps.v.outputs.ver }}
           make_latest: true
+          body_path: RELEASE_NOTES.md
           files: |
             dist/**/*.dmg
             dist/MoneyMakingMachine-Windows.zip
