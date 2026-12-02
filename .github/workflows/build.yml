@@ -2,7 +2,7 @@
 name: build
 on:
   push:
-    branches: [main]
+    branches: [main, ui-test]   # ui-test: a test build (artifacts only, never a Release)
   workflow_dispatch:
 permissions:
   contents: write
