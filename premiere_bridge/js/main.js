@@ -1,10 +1,10 @@
-// MoneyMakingMachine bridge: the app leaves jobs (JSON) in a folder, this picks them up inside Premiere.
+// Afterwedd bridge: the app leaves jobs (JSON) in a folder, this picks them up inside Premiere.
 // Two copies can run (the visible panel and the invisible worker): a job is claimed by renaming it, so only one runs it.
 (function(){
   var cs=window.__adobe_cep__;
   var st=document.getElementById("st");
   function say(t){ if(st) st.textContent=t; }
-  if (typeof require==="undefined"){ say("Node.js is not enabled: reinstall the bridge from MoneyMakingMachine > Settings."); return; }
+  if (typeof require==="undefined"){ say("Node.js is not enabled: reinstall the bridge from Afterwedd > Settings."); return; }
   var fs=require("fs"), path=require("path"), os=require("os"), cp=require("child_process");
   var BASE=process.platform==="win32" ? path.join(process.env.APPDATA||os.homedir(), "MoneyMakingMachine Bridge")
                                         : path.join(os.homedir(), "Library", "Application Support", "MoneyMakingMachine Bridge");
@@ -79,7 +79,7 @@
         var id=files[i].replace(/\.json$/,""), job=null;
         try{ job=JSON.parse(fs.readFileSync(run,"utf8")); }catch(e){ finish(id,{ok:false,msg:"Unreadable job."}); try{ fs.unlinkSync(run); }catch(e2){} continue; }
         var info=await ev("MMMBridge.info()");
-        if (!info || !info.project){ fs.renameSync(run, src); say("Open a project in Premiere: MoneyMakingMachine is waiting to import "+path.basename(job.xml||"")); continue; }
+        if (!info || !info.project){ fs.renameSync(run, src); say("Open a project in Premiere: Afterwedd is waiting to import "+path.basename(job.xml||"")); continue; }
         var res;
         try{ res=await runJob(id, job); }catch(e){ res={ok:false, msg:String(e)}; }
         if (res===null){ fs.renameSync(run, src); continue; }

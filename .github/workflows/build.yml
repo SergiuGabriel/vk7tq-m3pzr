@@ -8,7 +8,7 @@ permissions:
   contents: write
 env:
   PYI: >-
-    pyinstaller --noconfirm --windowed --name MoneyMakingMachine --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
+    pyinstaller --noconfirm --windowed --name Afterwedd --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
     --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick
     --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg
 jobs:
@@ -59,15 +59,15 @@ jobs:
       - run: ${{ env.PYI }} $MLX_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
       - name: Check bundled FFmpeg and ad-hoc sign
         run: |
-          find dist/MoneyMakingMachine.app -name 'ffmpeg*' -type f
-          chmod +x dist/MoneyMakingMachine.app/Contents/Resources/imageio_ffmpeg/binaries/ffmpeg* || true
-          plutil -replace NSAppSleepDisabled -bool YES dist/MoneyMakingMachine.app/Contents/Info.plist
-          plutil -replace LSAppNapIsDisabled -bool YES dist/MoneyMakingMachine.app/Contents/Info.plist
-          codesign --force --deep -s - dist/MoneyMakingMachine.app
+          find dist/Afterwedd.app -name 'ffmpeg*' -type f
+          chmod +x dist/Afterwedd.app/Contents/Resources/imageio_ffmpeg/binaries/ffmpeg* || true
+          plutil -replace NSAppSleepDisabled -bool YES dist/Afterwedd.app/Contents/Info.plist
+          plutil -replace LSAppNapIsDisabled -bool YES dist/Afterwedd.app/Contents/Info.plist
+          codesign --force --deep -s - dist/Afterwedd.app
       - name: Create DMG
         run: |
-          mkdir stage && cp -R dist/MoneyMakingMachine.app stage/ && ln -s /Applications stage/Applications
-          hdiutil create -volname MoneyMakingMachine -srcfolder stage -ov -format UDZO MoneyMakingMachine-${{ matrix.name }}.dmg
+          mkdir stage && cp -R dist/Afterwedd.app stage/ && ln -s /Applications stage/Applications
+          hdiutil create -volname Afterwedd -srcfolder stage -ov -format UDZO MoneyMakingMachine-${{ matrix.name }}.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: MoneyMakingMachine-${{ matrix.name }}
@@ -102,7 +102,7 @@ jobs:
       - run: python make_icons.pyc
       - run: ${{ env.PYI }} --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" main.py
       - uses: actions/upload-artifact@v4
-        with: { name: MoneyMakingMachine-Windows, path: dist/MoneyMakingMachine }
+        with: { name: MoneyMakingMachine-Windows, path: dist/Afterwedd }
   release:
     # every build on main is published as a GitHub Release named after the app version (VER in app.py),
     # so the app's "Check for updates" finds it and the DMG can be downloaded without logging in
@@ -121,7 +121,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.v.outputs.ver }}
-          name: MoneyMakingMachine ${{ steps.v.outputs.ver }}
+          name: Afterwedd ${{ steps.v.outputs.ver }}
           make_latest: true
           body_path: RELEASE_NOTES.md
           files: |

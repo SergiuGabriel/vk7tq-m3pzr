@@ -1,4 +1,4 @@
-// MoneyMakingMachine bridge (Premiere side). Called by js/main.js when the app leaves a job.
+// Afterwedd bridge (Premiere side). Called by js/main.js when the app leaves a job.
 // The adjustment layer + crop follows the owner's WarpAutomation panel (same steps, proven in Premiere 2026).
 var MMMBridge = (function(){
   function js(o){
@@ -119,7 +119,7 @@ var MMMBridge = (function(){
       try{ var T=new Time(); T.seconds=endS; cl.end=T; }catch(e){}
       cl=seq.videoTracks[track].clips[0];
       var note=(cl.end.seconds < endS-0.2) ? " The layer only covers "+Math.round(cl.end.seconds)+" s: drag its end to the end of the film." : "";
-      try{ pi.name="MoneyMakingMachine crop"; }catch(e){}
+      try{ pi.name="Afterwedd crop"; }catch(e){}
       if (crop>0){
         var q=qeAt(seq, track, cl.start.seconds);
         if (!q) return js({ok:true, msg:"Adjustment layer on V"+(track+1)+", but Crop could not be added."+note});
