@@ -1,9 +1,7 @@
 ## English
-- Afterwedd has its website: afterwedd.com. The round button (top right) opens it, and the plans and prices.
-- Updates now come from afterwedd.com.
-- From v6.1.2: project cards with a clear picture of the couple on top.
+- You can now cancel an update download: "Cancel download" in Settings, or Later in the update window. The half-downloaded file is deleted.
+- Settings: the section you are looking at is shown in bold in the list on the left.
 
 ## Română
-- Afterwedd are site: afterwedd.com. Butonul rotund (dreapta sus) îl deschide, împreună cu planurile și prețurile.
-- Actualizările vin acum de pe afterwedd.com.
-- Din v6.1.2: cardurile proiectelor cu o poză clară a mirilor sus.
+- Poți anula descărcarea unei actualizări: „Anulează descărcarea” în Setări sau Mai târziu în fereastra actualizării. Fișierul descărcat pe jumătate se șterge.
+- Setări: secțiunea la care ai ajuns apare îngroșată în lista din stânga.
