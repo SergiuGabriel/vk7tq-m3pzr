@@ -47,6 +47,7 @@ jobs:
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
+          python tools/licence_check.pyc
           python tools/daymodel_check.pyc
           python tools/musicfinder_check.pyc
           python tools/v52_check.pyc
@@ -91,6 +92,7 @@ jobs:
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
+          python tools/licence_check.pyc
           python tools/daymodel_check.pyc
           python tools/musicfinder_check.pyc
           python tools/v52_check.pyc
