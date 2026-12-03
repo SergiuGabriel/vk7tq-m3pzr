@@ -11,7 +11,7 @@
   var JOBS=path.join(BASE,"jobs"), DONE=path.join(BASE,"done");
   try{ fs.mkdirSync(JOBS,{recursive:true}); fs.mkdirSync(DONE,{recursive:true}); }catch(e){}
   try{ fs.writeFileSync(path.join(BASE,"alive"), String(Date.now())); }catch(e){}
-  var busy=false;
+  var busy=false, lastAct=0;
   // a job left half-done by a closed Premiere (claimed more than 15 min ago) is put back
   try{ fs.readdirSync(JOBS).forEach(function(f){ if(/\.run$/.test(f)){ var x=path.join(JOBS,f); if(Date.now()-fs.statSync(x).mtimeMs>900000) fs.renameSync(x, x.replace(/\.run$/,".json")); } }); }catch(e){}
 
@@ -72,6 +72,11 @@
     busy=true;
     try{
       try{ fs.writeFileSync(path.join(BASE,"alive"), String(Date.now())); }catch(e){}
+      if (Date.now()-lastAct>20000){            // the project open now (Afterwedd's Edit time counts it, locally)
+        lastAct=Date.now();
+        var inf=await ev("MMMBridge.info()");
+        try{ fs.writeFileSync(path.join(BASE,"active.json"), JSON.stringify({name:(inf&&inf.name)||"", path:(inf&&inf.path)||"", ts:Date.now()})); }catch(e){}
+      }
       var files=fs.readdirSync(JOBS).filter(function(f){ return /\.json$/.test(f); }).sort();
       for (var i=0;i<files.length;i++){
         var src=path.join(JOBS,files[i]), run=src.replace(/\.json$/,".run");

@@ -1,15 +1,13 @@
 ## English
-- A short start animation with the Afterwedd logo when the app opens (a click skips it).
-- Every project gets a cover: a frame of its wedding, for Long Film and Teaser a shot of the couple. It shows on the project cards, on Home and at the top of the project.
-- The top of every project now shows the cover, the kind and the date, the couple's name big, the project's numbers and the main buttons. Everything else stays under it.
-- After a Build, Long Film picks its cover again from the film it made.
-- The search at the top is a plain search now.
-- Coming from MoneyMakingMachine: drag Afterwedd into Applications, open it from there and move the old app to the Trash. Your projects stay as they are.
+- Home greets you by name ("Good morning, Sergiu.") with the date and "Keep creating."
+- New on Home: Editing time. How long you edited in Premiere Pro or DaVinci Resolve today, this week, this month or this year, per project. It works offline and stays on your computer.
+- A project without footage now shows a clean gradient with "No footage yet" instead of an empty picture.
+- Running jobs show up under the cards on Home only while they run.
+- From v6.0: start animation, project covers with the couple, and the new project header with the main buttons.
 
 ## Română
-- O animație scurtă de pornire cu logo-ul Afterwedd când se deschide aplicația (un click o sare).
-- Fiecare proiect are o copertă: un cadru din nunta lui, la Long Film și Teaser un cadru cu mirii. Apare pe cardurile proiectelor, pe Acasă și sus în proiect.
-- Sus în fiecare proiect vezi acum coperta, tipul și data, numele mirilor mare, cifrele proiectului și butoanele principale. Restul paginii rămâne dedesubt.
-- După un Build, Long Film își alege coperta din nou, din filmul făcut.
-- Căutarea de sus e acum o căutare simplă.
-- Dacă vii de la MoneyMakingMachine: trage Afterwedd în Applications, deschide-o de acolo și mută aplicația veche la coș. Proiectele rămân cum erau.
+- Acasă te salută pe nume („Bună dimineața, Sergiu.”), cu data și „Creează mai departe.”
+- Nou pe Acasă: Timpul de montaj. Cât ai montat în Premiere Pro sau DaVinci Resolve azi, săptămâna asta, luna asta sau anul acesta, pe proiecte. Merge fără internet și rămâne pe calculatorul tău.
+- Un proiect fără filmări arată acum un gradient curat cu „Fără filmări încă”, nu o poză goală.
+- Procesele care rulează apar sub carduri pe Acasă doar cât rulează.
+- Din v6.0: animația de start, coperțile proiectelor cu mirii și noul antet al proiectului cu butoanele principale.
