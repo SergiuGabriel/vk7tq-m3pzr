@@ -1,9 +1,9 @@
 ## English
-- Project cards look like photo cards: a frame of the couple on top, clear, with the name and details under it. Projects without a picture yet get the app's gradient.
-- Covers get a little contrast and colour, so flat camera footage (S-Log) looks good on the card. Your footage is not touched.
-- From v6.1.1: Home fills the whole window, smaller date line, covers also without the footage drive.
+- Afterwedd has its website: afterwedd.com. The round button (top right) opens it, and the plans and prices.
+- Updates now come from afterwedd.com.
+- From v6.1.2: project cards with a clear picture of the couple on top.
 
 ## Română
-- Cardurile proiectelor arată ca niște carduri foto: sus un cadru clar cu mirii, dedesubt numele și detaliile. Proiectele fără poză primesc gradientul aplicației.
-- Coperțile primesc puțin contrast și culoare, ca filmările spălate ale camerei (S-Log) să arate bine pe card. Filmările tale nu sunt atinse.
-- Din v6.1.1: Acasă umple toată fereastra, data mai mică, coperți și fără discul cu filmări.
+- Afterwedd are site: afterwedd.com. Butonul rotund (dreapta sus) îl deschide, împreună cu planurile și prețurile.
+- Actualizările vin acum de pe afterwedd.com.
+- Din v6.1.2: cardurile proiectelor cu o poză clară a mirilor sus.
