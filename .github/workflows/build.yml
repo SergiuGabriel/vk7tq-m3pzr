@@ -1,4 +1,5 @@
-# Written by tools/publish_build.py of the code repo: the build runs on compiled bytecode (.pyc), no source here.
+# Written by tools/publish_build.py of the code repo. The app source is here only ENCRYPTED (src.bin): the run gets the key
+# from afterwedd.com with GitHub's signed OIDC token, compiles every module to machine code (Nuitka) and deletes the source.
 name: build
 on:
   push:
@@ -6,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write     # GitHub's signed token that proves to afterwedd.com this is the build of this repo
 env:
   PYI: >-
     pyinstaller --noconfirm --windowed --name Afterwedd --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
@@ -24,7 +26,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt pyinstaller pillow
+      - run: pip install -r requirements.txt pyinstaller pillow nuitka ordered-set zstandard cryptography
+      - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
+        run: python tools/unlock.py
       - name: Fast speech engine on the graphics chip (Apple Silicon only; if it fails the app keeps faster-whisper)
         if: ${{ matrix.mlx }}
         continue-on-error: true
@@ -48,6 +52,7 @@ jobs:
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
+          python tools/improve_check.pyc
           python tools/daymodel_check.pyc
           python tools/musicfinder_check.pyc
           python tools/v52_check.pyc
@@ -56,8 +61,17 @@ jobs:
           python tools/teaser_check.pyc
           python tools/longfilm_check.pyc
           python tools/ui_click_check.pyc
-      - run: python make_icons.pyc
-      - run: ${{ env.PYI }} $MLX_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
+      - run: python make_icons.py
+      - name: Compile the app to machine code (Nuitka) and delete the source
+        run: python tools/nk_build.py
+      - name: Check the compiled app
+        env: { PYTHONIOENCODING: utf-8 }
+        run: |
+          python tools/licence_check.pyc
+          python tools/ui_click_check.pyc
+      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
+      - name: The app in the bundle is machine code only
+        run: python tools/bundle_check.py dist/Afterwedd.app/Contents/MacOS/Afterwedd dist/Afterwedd.app
       - name: Check bundled FFmpeg and ad-hoc sign
         run: |
           find dist/Afterwedd.app -name 'ffmpeg*' -type f
@@ -79,7 +93,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt pyinstaller pillow
+      - run: pip install -r requirements.txt pyinstaller pillow nuitka ordered-set zstandard cryptography
+      - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
+        run: python tools/unlock.py
       - name: Story XML structure test (stops the build if it differs from the reference)
         env: { PYTHONIOENCODING: utf-8 }
         run: |
@@ -93,6 +109,7 @@ jobs:
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
+          python tools/improve_check.pyc
           python tools/daymodel_check.pyc
           python tools/musicfinder_check.pyc
           python tools/v52_check.pyc
@@ -101,8 +118,18 @@ jobs:
           python tools/teaser_check.pyc
           python tools/longfilm_check.pyc
           python tools/ui_click_check.pyc
-      - run: python make_icons.pyc
-      - run: ${{ env.PYI }} --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" main.py
+      - run: python make_icons.py
+      - name: Compile the app to machine code (Nuitka) and delete the source
+        run: python tools/nk_build.py
+      - name: Check the compiled app
+        env: { PYTHONIOENCODING: utf-8 }
+        run: |
+          python tools/licence_check.pyc
+          python tools/ui_click_check.pyc
+      - shell: bash
+        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" main.py
+      - name: The app in the bundle is machine code only
+        run: python tools/bundle_check.py dist/Afterwedd/Afterwedd.exe dist/Afterwedd
       - uses: actions/upload-artifact@v4
         with: { name: MoneyMakingMachine-Windows, path: dist/Afterwedd }
   release:
