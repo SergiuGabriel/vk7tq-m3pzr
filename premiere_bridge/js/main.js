@@ -55,13 +55,13 @@
       await sleep(800);
     }
     if (job.adjust){
-      say("Adjustment layer + crop…");
+      say("Adjustment layer…");
       var p=await ev("MMMBridge.adjPrep("+q(seq||"")+")");
       if (!p || !p.ok) return {ok:false, msg:msg.concat([(p&&p.msg)||"No sequence."]).join(" ")};
       var e=await newAdjLayer(p.name);
       if (e) return {ok:false, msg:msg.concat([e, "Use WarpAutomation's Adjustment layer + crop 10% button instead."]).join(" ")};
       await sleep(900);
-      var a=await ev("MMMBridge.adjPlace("+q(p.ids)+","+Number(job.adjust.crop||0)+")");
+      var a=await ev("MMMBridge.adjPlace("+q(p.ids)+","+Number(job.adjust.crop||0)+","+q(JSON.stringify(job.adjust.luts||[]))+")");
       msg.push(a.msg||"");
       if (!a.ok) return {ok:false, msg:msg.join(" ")};
     }

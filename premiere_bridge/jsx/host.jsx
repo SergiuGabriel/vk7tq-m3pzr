@@ -95,7 +95,26 @@ var MMMBridge = (function(){
   }
   // the adjustment layer created just before (not in oldCsv) over the whole sequence, on an empty track above
   // everything, with Crop top / bottom
-  function adjPlace(oldCsv, crop){
+  // the Lumetri Color added last on the clip, its Creative "Look" pointed at the LUT file (the steps the Adobe community
+  // found: Look = 1, its "active" 3 places before, the path 2 places before; intensity right after); else Input LUT
+  function setLut(cl, path, intensity){
+    var lum=null, n=0, c, p;
+    for (c=0;c<cl.components.numItems;c++){ if (/Lumetri/i.test(cl.components[c].displayName)) lum=cl.components[c]; }
+    if (!lum) return false;
+    var pr=lum.properties;
+    for (p=3;p<pr.numItems;p++){
+      if (pr[p].displayName=="Look"){
+        try{
+          pr[p-3].setValue(1,true); pr[p-2].setValue(path,true); pr[p].setValue(1,true);
+          for (var j=p+1;j<Math.min(pr.numItems,p+4);j++){ if (/Intensity/i.test(pr[j].displayName)){ pr[j].setValue(intensity,true); break; } }
+          return true;
+        }catch(e){ break; }
+      }
+    }
+    try{ pr[4].setValue(path,true); pr[6].setValue(1,true); return true; }catch(e){}
+    return false;
+  }
+  function adjPlace(oldCsv, crop, lutsJson){
     try{
       app.enableQE();
       var seq=app.project.activeSequence;
@@ -120,16 +139,28 @@ var MMMBridge = (function(){
       cl=seq.videoTracks[track].clips[0];
       var note=(cl.end.seconds < endS-0.2) ? " The layer only covers "+Math.round(cl.end.seconds)+" s: drag its end to the end of the film." : "";
       try{ pi.name="Afterwedd crop"; }catch(e){}
+      var luts=[]; try{ luts=eval("("+(lutsJson||"[]")+")"); }catch(e){ luts=[]; }
+      var done=[], miss=[];
+      for (var u=0;u<luts.length;u++){        // his LUT(s): one Lumetri Color each, on the layer only (never per clip)
+        var lf=new File(luts[u].path);
+        if (!lf.exists){ miss.push(lf.name); continue; }
+        var ql=qeAt(seq, track, cl.start.seconds);
+        if (!ql){ miss.push(lf.name); continue; }
+        ql.addVideoEffect(qe.project.getVideoEffectByName("Lumetri Color"));
+        cl=seq.videoTracks[track].clips[0];
+        if (setLut(cl, lf.fsName, Number(luts[u]["int"]||100))) done.push(decodeURI(lf.name)); else miss.push(decodeURI(lf.name));
+      }
+      var lutMsg=(done.length?" LUT: "+done.join(", ")+".":"")+(miss.length?" LUT not set: "+miss.join(", ")+" (put it on the layer by hand).":"");
       if (crop>0){
         var q=qeAt(seq, track, cl.start.seconds);
-        if (!q) return js({ok:true, msg:"Adjustment layer on V"+(track+1)+", but Crop could not be added."+note});
+        if (!q) return js({ok:true, msg:"Adjustment layer on V"+(track+1)+", but Crop could not be added."+lutMsg+note});
         q.addVideoEffect(qe.project.getVideoEffectByName("Crop"));
         cl=seq.videoTracks[track].clips[0];
         var top=getProp(cl,"Crop","Top"), bot=getProp(cl,"Crop","Bottom");
-        if (!top || !bot) return js({ok:true, msg:"Adjustment layer on V"+(track+1)+" with Crop, but Top / Bottom could not be set."+note});
+        if (!top || !bot) return js({ok:true, msg:"Adjustment layer on V"+(track+1)+" with Crop, but Top / Bottom could not be set."+lutMsg+note});
         top.setValue(crop,true); bot.setValue(crop,true);
       }
-      return js({ok:true, track:track+1, msg:"Adjustment layer on V"+(track+1)+" with Crop "+crop+" % top / bottom."+note});
+      return js({ok:true, track:track+1, msg:"Adjustment layer on V"+(track+1)+(crop>0?" with Crop "+crop+" % top / bottom.":".")+lutMsg+note});
     }catch(e){ return js({ok:false, msg:"Error: "+e.toString()}); }
   }
   return {info:info, importXml:importXml, adjPrep:adjPrep, adjPlace:adjPlace};
