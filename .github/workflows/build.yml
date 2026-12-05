@@ -50,6 +50,7 @@ jobs:
           python tools/timeline_import_check.pyc
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
+          python tools/formats_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
@@ -87,7 +88,8 @@ jobs:
       - name: Create DMG
         run: |
           mkdir stage && cp -R dist/Afterwedd.app stage/ && ln -s /Applications stage/Applications
-          hdiutil create -volname Afterwedd -srcfolder stage -ov -format UDZO MoneyMakingMachine-${{ matrix.name }}.dmg
+          for i in 1 2 3 4; do hdiutil create -volname Afterwedd -srcfolder stage -ov -format UDZO MoneyMakingMachine-${{ matrix.name }}.dmg && break; echo "hdiutil busy, retry $i"; sleep 15; done
+          test -f MoneyMakingMachine-${{ matrix.name }}.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: MoneyMakingMachine-${{ matrix.name }}
@@ -112,6 +114,7 @@ jobs:
           python tools/timeline_import_check.pyc
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
+          python tools/formats_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
