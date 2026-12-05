@@ -53,6 +53,7 @@ jobs:
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
           python tools/improve_check.pyc
+          python tools/facecache_check.pyc
           python tools/autoupdate_check.pyc
           python tools/daymodel_check.pyc
           python tools/musicfinder_check.pyc
@@ -111,6 +112,7 @@ jobs:
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
           python tools/improve_check.pyc
+          python tools/facecache_check.pyc
           python tools/autoupdate_check.pyc
           python tools/daymodel_check.pyc
           python tools/musicfinder_check.pyc
