@@ -4,6 +4,16 @@
 - When one of your Long Film projects is the same wedding as your finished film, you see how close our film came to yours: how many of your shots we found, how many moments were right, and the minutes of every part, yours next to ours.
 - The measurements (numbers only, no file names) can be sent to us with one tick, so the Long Film keeps learning from real editors.
 - Whatever camera or recorder you use: during Sync the app now decodes a moment of every kind of file (each folder, codec and format once). A codec it cannot read is named right away, with what to export instead, not later as an Auto Edit without cuts. Clips made of single picture files (CinemaDNG, DPX) are recognised too.
+- The start animation with the logo plays again: the interface was being resized right under it, which froze it on smaller screens.
+- Pressing Check for updates several times no longer closes the app, and the app now also looks for a new version every 20 minutes while it stays open (no more restarting to see it).
+- Two cards whose clips sit in folders with the same name (for example two Sony cameras, both in PRIVATE/M4ROOT/CLIP) were taken as one camera, and the sync then left good clips out. Every camera is now named after its own card or folder. Projects made before: press Sync again.
+- A clip filmed while the recorder was not recording (before it started or after it stopped) is placed by its camera's clock instead of being left out of the export.
+- "What happened?" now names every clip that is not in the edit, says in plain words why, and what you can do.
+- Import XML with a camera's own small XML file (the one next to every clip) now explains that it needs a timeline, and how to sync camera files instead.
+- Long Film: the civil ceremony filmed by two cameras or more is synced like the first look: the main camera, the others above it at the same moment, and a cut version on top.
+- Long Film: the civil ceremony stays one moment even when the cameras' clocks are some minutes apart (its exit was going into the church), the shots at home after the first look are no longer taken for the couple session, and the tables being laid for the party stay with the venue.
+- Long Film: after "Keep working", a bar above the page shows how far the Build is, with "Back to the progress screen".
+- Clips by moment: every clip shows its whole picture, its name and its moment again (the pictures were cut and the names hidden), and the hover preview is sharper.
 
 ## Română
 - Long Film: „Învață din filmele mele…”. Dă-i lui Afterwedd 1-5 dintre filmele tale lungi terminate (XML-ul montajului final, cu culorile tale pe clipuri) și măsoară cum spui tu o nuntă: ordinea și lungimea părților, cât țin cadrele tale, cum amesteci mirele și mireasa, cât păstrezi din biserică, cât de repede tai petrecerea.
@@ -11,3 +21,13 @@
 - Când unul dintre proiectele tale Long Film e aceeași nuntă ca filmul tău terminat, vezi cât de aproape a ajuns filmul nostru de al tău: câte din cadrele tale am găsit, câte momente au fost corecte și minutele fiecărei părți, ale tale lângă ale noastre.
 - Măsurătorile (doar cifre, fără nume de fișiere) ne pot fi trimise cu o bifă, ca Long Film să învețe mereu de la editori reali.
 - Orice cameră sau recorder ai folosi: la Sync aplicația decodează acum o bucată din fiecare fel de fișier (fiecare folder, codec și format o dată). Un codec pe care nu-l poate citi e numit imediat, cu ce să exporți în loc, nu mai târziu ca un Auto Edit fără tăieturi. Clipurile făcute din fișiere imagine separate (CinemaDNG, DPX) sunt recunoscute și ele.
+- Animația de pornire cu logoul merge din nou: interfața era redimensionată chiar sub ea, ceea ce o bloca pe ecranele mai mici.
+- Apăsat de mai multe ori, Verifică actualizările nu mai închide aplicația, iar aplicația caută o versiune nouă și la fiecare 20 de minute cât stă deschisă (nu mai trebuie repornită ca s-o vadă).
+- Două carduri cu clipurile în foldere cu același nume (de exemplu două camere Sony, amândouă în PRIVATE/M4ROOT/CLIP) erau luate drept o singură cameră, iar sincronizarea lăsa apoi clipuri bune pe dinafară. Acum fiecare cameră poartă numele cardului sau folderului ei. Proiectele făcute înainte: apasă din nou Sync.
+- Un clip filmat cât recorderul nu înregistra (înainte să pornească sau după ce s-a oprit) e așezat după ceasul camerei, în loc să rămână afară din export.
+- „Ce s-a întâmplat?” numește acum fiecare clip care nu e în montaj, spune pe înțeles de ce și ce poți face.
+- Import XML cu fișierul XML mic al camerei (cel de lângă fiecare clip) explică acum că îi trebuie un timeline și cum sincronizezi fișierele camerei.
+- Long Film: cununia civilă filmată de două camere sau mai multe e sincronizată ca first look-ul: camera principală, celelalte deasupra în același moment și o variantă tăiată sus.
+- Long Film: cununia civilă rămâne un singur moment chiar dacă ceasurile camerelor diferă cu câteva minute (ieșirea ajungea la biserică), cadrele de acasă de după first look nu mai sunt luate drept ședința cu mirii, iar mesele aranjate pentru petrecere rămân la sală.
+- Long Film: după „Lucrează mai departe”, o bară deasupra paginii arată cât a ajuns Build-ul, cu „Înapoi la ecranul de progres”.
+- Clipuri pe momente: fiecare clip își arată din nou toată imaginea, numele și momentul (imaginile erau tăiate și numele ascunse), iar previzualizarea la trecerea cu mouse-ul e mai clară.
