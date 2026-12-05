@@ -47,6 +47,7 @@ jobs:
           python tools/transcribe_check.pyc
           python tools/daymap_check.pyc
           python tools/party_check.pyc
+          python tools/timeline_import_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
@@ -106,6 +107,7 @@ jobs:
           python tools/transcribe_check.pyc
           python tools/daymap_check.pyc
           python tools/party_check.pyc
+          python tools/timeline_import_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
