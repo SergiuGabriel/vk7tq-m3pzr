@@ -1,17 +1,13 @@
 ## English
-- Afterwedd now knows the files of every camera, drone, phone and recorder wedding videographers use (Sony, Canon, Panasonic, Blackmagic, Fujifilm, Nikon, DJI, GoPro, Insta360, iPhone and Android, Zoom, Tascam, Rode, DJI Mic...). When you add footage it checks it by itself, without asking anything.
-- Proxies, thumbnails, sidecar files and the hidden "._" copies macOS leaves on cards are left out by themselves.
-- The same clip found twice (two card slots recording together, a card copied twice) is used only once. Two cameras that both call a clip C0001.MP4 are never mixed up.
-- A recording the device split into several files (GoPro chapters, 4 GB pieces of Canon / DJI / Panasonic, Zoom and Tascam parts) is kept back to back, and a piece the sound could not place goes right after the piece before it.
-- Blackmagic RAW, RED, Canon RAW, Nikon N-RAW and 360 files cannot be read without their maker's software: the app now says so and tells you what to give it instead, instead of failing later.
-- Once per version, quietly in the background, the app tests which video formats your computer decodes in hardware and how fast, so the first real analysis starts right away. "What happened?" shows the devices found and useful notes (phones with a variable frame rate, a camera whose clock was never set).
-- Also from the last version: "What happened?" after every Sync and Auto Edit, "Send diagnostics…", and much faster analysis of heavy 4K 50p H.265 10-bit footage.
+- Long Film: "Learn from my films…". Give Afterwedd 1 to 5 of your finished long films (the XML of your final edit, with your clip colours) and it measures how you tell a wedding: the order and length of the parts, how long your shots are, how you mix groom and bride, how much of the church you keep, how fast you cut the party.
+- "Use as my style": every new Long Film project starts the way you edit (getting ready, church, party shots). "Also on the open project" puts it on the one you are working on.
+- When one of your Long Film projects is the same wedding as your finished film, you see how close our film came to yours: how many of your shots we found, how many moments were right, and the minutes of every part, yours next to ours.
+- The measurements (numbers only, no file names) can be sent to us with one tick, so the Long Film keeps learning from real editors.
+- Whatever camera or recorder you use: during Sync the app now decodes a moment of every kind of file (each folder, codec and format once). A codec it cannot read is named right away, with what to export instead, not later as an Auto Edit without cuts. Clips made of single picture files (CinemaDNG, DPX) are recognised too.
 
 ## Română
-- Afterwedd cunoaște acum fișierele oricărei camere, drone, telefon și recorder folosite de videografii de nunți (Sony, Canon, Panasonic, Blackmagic, Fujifilm, Nikon, DJI, GoPro, Insta360, iPhone și Android, Zoom, Tascam, Rode, DJI Mic...). Când adaugi filmări le verifică singur, fără să te întrebe nimic.
-- Proxy-urile, miniaturile, fișierele însoțitoare și copiile ascunse „._” pe care macOS le lasă pe carduri sunt lăsate deoparte singure.
-- Același clip găsit de două ori (două sloturi de card care filmează împreună, un card copiat de două ori) e folosit o singură dată. Două camere care își numesc ambele un clip C0001.MP4 nu sunt încurcate niciodată.
-- O înregistrare pe care aparatul a împărțit-o în mai multe fișiere (capitole GoPro, bucăți de 4 GB la Canon / DJI / Panasonic, părți Zoom și Tascam) e pusă cap la cap, iar o bucată pe care sunetul n-a putut-o pune vine imediat după bucata dinaintea ei.
-- Blackmagic RAW, RED, Canon RAW, Nikon N-RAW și fișierele 360 nu pot fi citite fără programul producătorului: aplicația îți spune asta și ce să-i dai în loc, în loc să dea eroare mai târziu.
-- O dată pe versiune, în liniște, în fundal, aplicația testează ce formate video decodează computerul tău în hardware și cât de repede, ca prima analiză reală să pornească imediat. „Ce s-a întâmplat?” arată aparatele găsite și note utile (telefoane cu frame rate variabil, o cameră al cărei ceas nu a fost setat niciodată).
-- Tot de data trecută: „Ce s-a întâmplat?” după fiecare Sync și Auto Edit, „Trimite diagnosticul…” și analiză mult mai rapidă pentru filmările grele 4K 50p H.265 10-bit.
+- Long Film: „Învață din filmele mele…”. Dă-i lui Afterwedd 1-5 dintre filmele tale lungi terminate (XML-ul montajului final, cu culorile tale pe clipuri) și măsoară cum spui tu o nuntă: ordinea și lungimea părților, cât țin cadrele tale, cum amesteci mirele și mireasa, cât păstrezi din biserică, cât de repede tai petrecerea.
+- „Folosește ca stilul meu”: fiecare proiect Long Film nou pornește cum montezi tu (pregătiri, biserică, cadre de petrecere). „Și pe proiectul deschis” îl pune și pe cel la care lucrezi.
+- Când unul dintre proiectele tale Long Film e aceeași nuntă ca filmul tău terminat, vezi cât de aproape a ajuns filmul nostru de al tău: câte din cadrele tale am găsit, câte momente au fost corecte și minutele fiecărei părți, ale tale lângă ale noastre.
+- Măsurătorile (doar cifre, fără nume de fișiere) ne pot fi trimise cu o bifă, ca Long Film să învețe mereu de la editori reali.
+- Orice cameră sau recorder ai folosi: la Sync aplicația decodează acum o bucată din fiecare fel de fișier (fiecare folder, codec și format o dată). Un codec pe care nu-l poate citi e numit imediat, cu ce să exporți în loc, nu mai târziu ca un Auto Edit fără tăieturi. Clipurile făcute din fișiere imagine separate (CinemaDNG, DPX) sunt recunoscute și ele.

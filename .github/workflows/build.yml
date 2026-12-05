@@ -51,6 +51,7 @@ jobs:
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
           python tools/formats_check.pyc
+          python tools/filmstyle_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
@@ -115,6 +116,7 @@ jobs:
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
           python tools/formats_check.pyc
+          python tools/filmstyle_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
