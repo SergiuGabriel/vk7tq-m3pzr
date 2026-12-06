@@ -1,0 +1,8 @@
+{
+ "synthetic_moments.zip": {
+  "moments": 100.0
+ },
+ "synthetic_per_camera.zip": {
+  "cams": 100.0
+ }
+}
