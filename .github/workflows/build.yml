@@ -70,6 +70,9 @@ jobs:
           python tools/resolve_check.pyc
           python tools/teaser_check.pyc
           python tools/longfilm_check.pyc
+          python tools/flight_check.pyc
+          python tools/replay_check.pyc
+          python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
@@ -138,6 +141,9 @@ jobs:
           python tools/resolve_check.pyc
           python tools/teaser_check.pyc
           python tools/longfilm_check.pyc
+          python tools/flight_check.pyc
+          python tools/replay_check.pyc
+          python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
