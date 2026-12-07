@@ -1,39 +1,17 @@
 ## English
-- Transcribe works on computers with an NVIDIA card that lack the CUDA libraries: it switches to the processor by itself.
-- Card Offload lists only real camera and recorder cards. Hard disks, backup drives and the destination drive are no longer offered, and a folder you add by hand is never ticked by itself.
-- After Afterwedd was closed in the middle of work, one question lists everything that stopped (Long Film, Selection, Sync, Auto Edit) and continues all of it.
-- The percentage, the bar, the steps and the time left always say the same thing, also when a job continues.
-- The window stays responsive while jobs run, and the AI model is loaded only once for all jobs (less memory).
-- A second job on the same wedding no longer checks every file again.
-- Windows: updates install by themselves (Afterwedd closes, updates and opens again); file windows open in the last folder you used.
-- Smaller fixes: the Synchronize title counts the files right after adding them; the privacy policy names the data folder on Windows.
-- The analysis screen shows the clip being analysed over the whole frame.
-- Vornic switched off: Long Film no longer listens to the morning clips for it.
-- The window no longer freezes when you resize, minimise or maximise it while jobs run, and every progress bar matches its percentage on wide screens too.
-- Updates no longer pile up in Downloads (Windows: in a temporary folder, removed after the install); copies left by earlier updates are deleted.
-- A job stopped by closing Afterwedd (also for an update) is always offered again at the next start.
-- Selection: an "Export XML" button on the project page after the analysis.
-- A project sent from Synchronize to Multicam stays in the Synchronize list, marked "In Multicam".
-- "The moments of the day": the button says "Continue the Build" and the Build visibly goes on (analysis, then the party edit).
-- Auto Edit reuses an analysis already made by Selection, and analyses made by earlier versions are reused once.
-- Lavalier subfolders (lav/1, lav/2) are named as sound sources and never counted as cameras; the moments of the day show the range where most of their footage is.
+- Windows: the analyses use the graphics card (NVIDIA, else Direct3D 11) when it can decode the footage; what it cannot is decoded on the processor as before. Settings > Hardware video decoding.
+- If the window ever stops answering, Afterwedd writes where it was stuck into its log, so the cause can be found.
+- A job cut off by End task, a freeze or a power cut is always offered again at the next start.
+- Selection: the DaVinci export no longer waits minutes at 5 %; it reads the files first, with progress.
+- Selection export: the Premiere Pro / DaVinci Resolve buttons work (the same choice as the switch at the top); Fields is read from your footage (progressive for modern cameras).
+- Exports are offered in the wedding folder, not inside a camera folder; file windows never open in the install folder.
+- Teaser Studio: an XML without colour labels says so, with what to do.
 
 ## Română
-- Transcribe merge și pe calculatoarele cu placă NVIDIA fără bibliotecile CUDA: trece singur pe procesor.
-- Descărcare carduri arată doar carduri reale de cameră și recorder. Hardurile, discurile de backup și discul de destinație nu mai sunt oferite, iar un folder adăugat de mână nu mai e bifat singur.
-- Dacă Afterwedd a fost închisă în mijlocul lucrului, o singură întrebare arată tot ce s-a oprit (Long Film, Selecție, Sync, Auto Edit) și le continuă pe toate.
-- Procentul, bara, etapele și timpul rămas spun mereu același lucru, și când un proces continuă.
-- Fereastra rămâne fluidă cât rulează procesele, iar modelul AI se încarcă o singură dată pentru toate (mai puțină memorie).
-- Un al doilea proces pe aceeași nuntă nu mai verifică din nou fiecare fișier.
-- Windows: update-urile se instalează singure (Afterwedd se închide, se actualizează și se redeschide); ferestrele de alegere a fișierelor se deschid în ultimul folder folosit.
-- Reparații mai mici: titlul de la Sincronizare numără fișierele imediat după adăugare; politica de confidențialitate numește folderul de date de pe Windows.
-- Ecranul de analiză arată clipul analizat pe tot chenarul.
-- Vornic oprit: Long Film nu mai ascultă clipurile de dimineață pentru el.
-- Fereastra nu mai îngheață la redimensionare, minimizare sau maximizare cât rulează procesele, iar barele de progres se potrivesc cu procentul și pe ecrane late.
-- Update-urile nu se mai adună în Downloads (Windows: într-un folder temporar, șters după instalare); copiile lăsate de update-urile vechi se șterg.
-- Un proces oprit prin închiderea Afterwedd (și pentru un update) e oferit mereu pentru continuare la pornire.
-- Selecție: buton "Export XML" pe pagina proiectului după analiză.
-- Un proiect trimis din Sincronizare în Multicam rămâne și în lista de la Sincronizare, marcat "În Multicam".
-- "Momentele zilei": butonul spune "Continuă Build-ul" și se vede că Build-ul merge mai departe (analiza, apoi montajul petrecerii).
-- Auto Edit folosește analiza făcută deja de Selecție, iar analizele făcute de versiunile vechi sunt refolosite.
-- Subfolderele de lavaliere (lav/1, lav/2) sunt surse de sunet, nu camere; momentele zilei arată intervalul în care e cea mai mare parte din filmare.
+- Windows: analizele folosesc placa video (NVIDIA, altfel Direct3D 11) când poate decoda filmările; ce nu poate se decodează pe procesor, ca înainte. Setări > Decodare video hardware.
+- Dacă fereastra nu mai răspunde, Afterwedd scrie în jurnal unde s-a blocat, ca să se poată găsi cauza.
+- Un proces oprit de End task, de un îngheț sau de o pană de curent e oferit mereu pentru continuare la pornire.
+- Selecție: exportul pentru DaVinci nu mai stă minute întregi la 5 %; citește întâi fișierele, cu progres.
+- Exportul din Selecție: butoanele Premiere Pro / DaVinci Resolve funcționează (aceeași alegere ca în comutatorul de sus); Câmpurile sunt citite din filmări (progresiv la camerele moderne).
+- Exporturile sunt propuse în folderul nunții, nu în folderul unei camere; ferestrele de fișiere nu se mai deschid în folderul de instalare.
+- Teaser Studio: un XML fără etichete de culoare spune asta și ce e de făcut.
