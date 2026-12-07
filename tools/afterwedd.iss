@@ -1,0 +1,37 @@
+; Afterwedd for Windows: a real installer (owner 2026-12-07: the zip was run without extracting -> "Failed to load
+; Python DLL"; the folder inside was still called MoneyMakingMachine). No admin rights needed: installs for this user.
+#define AppVer GetEnv("AW_VER")
+[Setup]
+AppId={{6F1C2B7E-5A4D-4C8E-9B1F-AF7E2D3C9A51}
+AppName=Afterwedd
+AppVersion={#AppVer}
+AppPublisher=Afterwedd
+AppPublisherURL=https://afterwedd.com
+DefaultDirName={localappdata}\Programs\Afterwedd
+DefaultGroupName=Afterwedd
+DisableProgramGroupPage=yes
+DisableDirPage=yes
+PrivilegesRequired=lowest
+OutputDir=..\dist
+OutputBaseFilename=Afterwedd Setup
+SetupIconFile=..\icon.ico
+UninstallDisplayIcon={app}\Afterwedd.exe
+Compression=lzma2/fast
+SolidCompression=no
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+WizardStyle=modern
+CloseApplications=yes
+
+[Files]
+Source: "..\dist\Afterwedd\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\_internal"
+
+[Icons]
+Name: "{autoprograms}\Afterwedd"; Filename: "{app}\Afterwedd.exe"
+Name: "{autodesktop}\Afterwedd"; Filename: "{app}\Afterwedd.exe"
+
+[Run]
+Filename: "{app}\Afterwedd.exe"; Description: "Open Afterwedd"; Flags: nowait postinstall skipifsilent

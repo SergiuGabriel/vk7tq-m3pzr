@@ -157,8 +157,18 @@ jobs:
         run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd/Afterwedd.exe dist/Afterwedd
+      - name: Windows installer (Inno Setup; the zip holds only "Afterwedd Setup.exe")
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          $env:AW_VER = (Get-Content VERSION -Raw).Trim()
+          & $iscc tools\afterwedd.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          New-Item -ItemType Directory -Force -Path dist\win | Out-Null
+          Move-Item "dist\Afterwedd Setup.exe" "dist\win\Afterwedd Setup.exe"
       - uses: actions/upload-artifact@v4
-        with: { name: MoneyMakingMachine-Windows, path: dist/Afterwedd }
+        with: { name: MoneyMakingMachine-Windows, path: dist/win }
   release:
     # every build on main is published as a GitHub Release named after the app version (VER in app.py),
     # so the app's "Check for updates" finds it and the DMG can be downloaded without logging in
@@ -173,7 +183,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: dist }
       - name: Pack the Windows folder
-        run: cd dist && zip -qr MoneyMakingMachine-Windows.zip MoneyMakingMachine-Windows
+        run: cd dist/MoneyMakingMachine-Windows && zip -q ../MoneyMakingMachine-Windows.zip "Afterwedd Setup.exe"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.v.outputs.ver }}
