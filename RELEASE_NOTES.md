@@ -1,17 +1,11 @@
 ## English
-- Windows: the analyses use the graphics card (NVIDIA, else Direct3D 11) when it can decode the footage; what it cannot is decoded on the processor as before. Settings > Hardware video decoding.
-- If the window ever stops answering, Afterwedd writes where it was stuck into its log, so the cause can be found.
-- A job cut off by End task, a freeze or a power cut is always offered again at the next start.
-- Selection: the DaVinci export no longer waits minutes at 5 %; it reads the files first, with progress.
-- Selection export: the Premiere Pro / DaVinci Resolve buttons work (the same choice as the switch at the top); Fields is read from your footage (progressive for modern cameras).
-- Exports are offered in the wedding folder, not inside a camera folder; file windows never open in the install folder.
-- Teaser Studio: an XML without colour labels says so, with what to do.
+- Windows with an NVIDIA card: Transcribe can run on the graphics card. The first time, the app offers to download NVIDIA's libraries once (about 1.3 GB); if the card cannot be used, the processor takes over by itself.
+- Transcribe: an old error no longer stays on screen during a new run, and the last step ("checking every word") shows real progress instead of sitting at 85 %.
+- DaVinci export: the bar moves while the clips and the sound are written and while the files are looked for, instead of staying at 5 %.
+- Long Film: Export XML, Screen grabs, Postcards and the music cuts go to the wedding folder, never to the app's own data folder.
 
 ## Română
-- Windows: analizele folosesc placa video (NVIDIA, altfel Direct3D 11) când poate decoda filmările; ce nu poate se decodează pe procesor, ca înainte. Setări > Decodare video hardware.
-- Dacă fereastra nu mai răspunde, Afterwedd scrie în jurnal unde s-a blocat, ca să se poată găsi cauza.
-- Un proces oprit de End task, de un îngheț sau de o pană de curent e oferit mereu pentru continuare la pornire.
-- Selecție: exportul pentru DaVinci nu mai stă minute întregi la 5 %; citește întâi fișierele, cu progres.
-- Exportul din Selecție: butoanele Premiere Pro / DaVinci Resolve funcționează (aceeași alegere ca în comutatorul de sus); Câmpurile sunt citite din filmări (progresiv la camerele moderne).
-- Exporturile sunt propuse în folderul nunții, nu în folderul unei camere; ferestrele de fișiere nu se mai deschid în folderul de instalare.
-- Teaser Studio: un XML fără etichete de culoare spune asta și ce e de făcut.
+- Windows cu placă NVIDIA: transcrierea poate rula pe placa video. Prima dată, aplicația îți propune să descarce o singură dată bibliotecile NVIDIA (cam 1,3 GB); dacă placa nu poate fi folosită, procesorul preia singur.
+- Transcriere: o eroare veche nu mai rămâne pe ecran în timpul unei rulări noi, iar ultimul pas („verific fiecare cuvânt”) arată progres real, nu mai stă la 85 %.
+- Exportul pentru DaVinci: bara se mișcă în timp ce se scriu clipurile și sunetul și în timp ce se caută fișierele, nu mai stă la 5 %.
+- Long Film: Export XML, capturile de ecran, cărțile poștale și muzica tăiată merg în folderul nunții, niciodată în folderul de date al aplicației.

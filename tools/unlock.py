@@ -20,15 +20,18 @@ SERVER = "https://afterwedd.com/api/v1/build-key"
 AUDIENCE = "afterwedd-build"
 
 
-def _get(req, tries=4):
+def _get(req, tries=8):
     for k in range(tries):
+        body = b""
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
-                return json.load(r)
-        except Exception as e:                       # a slow / busy host: try again a few times
+                body = r.read()
+                return json.loads(body)
+        except Exception as e:                       # a slow / busy host: try again (the Windows runner once got an
+            print(f"unlock: try {k + 1}: {e} {body[:200]!r}", flush=True)     # empty answer 4 times in 30 s)
             if k == tries - 1:
                 raise SystemExit(f"unlock: {e}")
-            time.sleep(5 * (k + 1))
+            time.sleep(min(30, 5 * (k + 1)))
 
 
 def main(blob="src.bin", dest="."):
