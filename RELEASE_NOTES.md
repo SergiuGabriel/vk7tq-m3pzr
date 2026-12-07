@@ -7,6 +7,16 @@
 - A second job on the same wedding no longer checks every file again.
 - Windows: updates install by themselves (Afterwedd closes, updates and opens again); file windows open in the last folder you used.
 - Smaller fixes: the Synchronize title counts the files right after adding them; the privacy policy names the data folder on Windows.
+- The analysis screen shows the clip being analysed over the whole frame.
+- Vornic switched off: Long Film no longer listens to the morning clips for it.
+- The window no longer freezes when you resize, minimise or maximise it while jobs run, and every progress bar matches its percentage on wide screens too.
+- Updates no longer pile up in Downloads (Windows: in a temporary folder, removed after the install); copies left by earlier updates are deleted.
+- A job stopped by closing Afterwedd (also for an update) is always offered again at the next start.
+- Selection: an "Export XML" button on the project page after the analysis.
+- A project sent from Synchronize to Multicam stays in the Synchronize list, marked "In Multicam".
+- "The moments of the day": the button says "Continue the Build" and the Build visibly goes on (analysis, then the party edit).
+- Auto Edit reuses an analysis already made by Selection, and analyses made by earlier versions are reused once.
+- Lavalier subfolders (lav/1, lav/2) are named as sound sources and never counted as cameras; the moments of the day show the range where most of their footage is.
 
 ## Română
 - Transcribe merge și pe calculatoarele cu placă NVIDIA fără bibliotecile CUDA: trece singur pe procesor.
@@ -17,3 +27,13 @@
 - Un al doilea proces pe aceeași nuntă nu mai verifică din nou fiecare fișier.
 - Windows: update-urile se instalează singure (Afterwedd se închide, se actualizează și se redeschide); ferestrele de alegere a fișierelor se deschid în ultimul folder folosit.
 - Reparații mai mici: titlul de la Sincronizare numără fișierele imediat după adăugare; politica de confidențialitate numește folderul de date de pe Windows.
+- Ecranul de analiză arată clipul analizat pe tot chenarul.
+- Vornic oprit: Long Film nu mai ascultă clipurile de dimineață pentru el.
+- Fereastra nu mai îngheață la redimensionare, minimizare sau maximizare cât rulează procesele, iar barele de progres se potrivesc cu procentul și pe ecrane late.
+- Update-urile nu se mai adună în Downloads (Windows: într-un folder temporar, șters după instalare); copiile lăsate de update-urile vechi se șterg.
+- Un proces oprit prin închiderea Afterwedd (și pentru un update) e oferit mereu pentru continuare la pornire.
+- Selecție: buton "Export XML" pe pagina proiectului după analiză.
+- Un proiect trimis din Sincronizare în Multicam rămâne și în lista de la Sincronizare, marcat "În Multicam".
+- "Momentele zilei": butonul spune "Continuă Build-ul" și se vede că Build-ul merge mai departe (analiza, apoi montajul petrecerii).
+- Auto Edit folosește analiza făcută deja de Selecție, iar analizele făcute de versiunile vechi sunt refolosite.
+- Subfolderele de lavaliere (lav/1, lav/2) sunt surse de sunet, nu camere; momentele zilei arată intervalul în care e cea mai mare parte din filmare.
