@@ -12,7 +12,7 @@ env:
   PYI: >-
     pyinstaller --noconfirm --windowed --name Afterwedd --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
     --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick
-    --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg
+    --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg --hidden-import PySide6.QtNetwork
 jobs:
   mac:
     strategy:
