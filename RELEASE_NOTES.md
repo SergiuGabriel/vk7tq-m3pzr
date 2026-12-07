@@ -1,11 +1,13 @@
 ## English
-- Windows with an NVIDIA card: Transcribe can run on the graphics card. The first time, the app offers to download NVIDIA's libraries once (about 1.3 GB); if the card cannot be used, the processor takes over by itself.
-- Transcribe: an old error no longer stays on screen during a new run, and the last step ("checking every word") shows real progress instead of sitting at 85 %.
-- DaVinci export: the bar moves while the clips and the sound are written and while the files are looked for, instead of staying at 5 %.
-- Long Film: Export XML, Screen grabs, Postcards and the music cuts go to the wedding folder, never to the app's own data folder.
+- Footage on a spinning hard disk is read two files at a time (six at once made the disk jump between files and slowed everything down); SSDs keep their full speed. A note tells you when the footage is on a hard disk.
+- DaVinci export: Cancel leaves nothing behind (no more "(DaVinci).fcpxml" file holding the Premiere XML); the file gets its name only once it is complete and checked.
+- Every export writes its full path in the log; Multicam says so when there is nothing to export yet.
+- Selection: the project title shows the number of clips as soon as you add them.
+- Windows: no more little windows flashing at start or during an update; the window no longer appears white before the logo.
 
 ## Română
-- Windows cu placă NVIDIA: transcrierea poate rula pe placa video. Prima dată, aplicația îți propune să descarce o singură dată bibliotecile NVIDIA (cam 1,3 GB); dacă placa nu poate fi folosită, procesorul preia singur.
-- Transcriere: o eroare veche nu mai rămâne pe ecran în timpul unei rulări noi, iar ultimul pas („verific fiecare cuvânt”) arată progres real, nu mai stă la 85 %.
-- Exportul pentru DaVinci: bara se mișcă în timp ce se scriu clipurile și sunetul și în timp ce se caută fișierele, nu mai stă la 5 %.
-- Long Film: Export XML, capturile de ecran, cărțile poștale și muzica tăiată merg în folderul nunții, niciodată în folderul de date al aplicației.
+- Filmările de pe un hard disk clasic se citesc câte două fișiere odată (șase deodată făceau discul să sară între fișiere și încetineau totul); SSD-urile își păstrează viteza. Un mesaj îți spune când filmările sunt pe hard disk.
+- Exportul pentru DaVinci: Cancel nu mai lasă nimic în urmă (niciun fișier „(DaVinci).fcpxml” cu XML-ul de Premiere înăuntru); fișierul primește numele abia când e complet și verificat.
+- Fiecare export își scrie calea completă în jurnal; Multicam spune când încă nu e nimic de exportat.
+- Selecție: titlul proiectului arată numărul de clipuri imediat ce le adaugi.
+- Windows: nu mai clipesc ferestre mici la pornire sau la update; fereastra nu mai apare albă înainte de logo.
