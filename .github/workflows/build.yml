@@ -95,12 +95,12 @@ jobs:
       - name: Create DMG
         run: |
           mkdir stage && cp -R dist/Afterwedd.app stage/ && ln -s /Applications stage/Applications
-          for i in 1 2 3 4; do hdiutil create -volname Afterwedd -srcfolder stage -ov -format UDZO MoneyMakingMachine-${{ matrix.name }}.dmg && break; echo "hdiutil busy, retry $i"; sleep 15; done
-          test -f MoneyMakingMachine-${{ matrix.name }}.dmg
+          for i in 1 2 3 4; do hdiutil create -volname Afterwedd -srcfolder stage -ov -format UDZO Afterwedd-${{ matrix.name }}.dmg && break; echo "hdiutil busy, retry $i"; sleep 15; done
+          test -f Afterwedd-${{ matrix.name }}.dmg
       - uses: actions/upload-artifact@v4
         with:
-          name: MoneyMakingMachine-${{ matrix.name }}
-          path: MoneyMakingMachine-${{ matrix.name }}.dmg
+          name: Afterwedd-${{ matrix.name }}
+          path: Afterwedd-${{ matrix.name }}.dmg
   windows:
     runs-on: windows-latest
     steps:
@@ -168,7 +168,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist\win | Out-Null
           Move-Item "dist\Afterwedd Setup.exe" "dist\win\Afterwedd Setup.exe"
       - uses: actions/upload-artifact@v4
-        with: { name: MoneyMakingMachine-Windows, path: dist/win }
+        with: { name: Afterwedd-Windows, path: dist/win }
   release:
     # every build on main is published as a GitHub Release named after the app version (VER in app.py),
     # so the app's "Check for updates" finds it and the DMG can be downloaded without logging in
@@ -183,7 +183,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: dist }
       - name: Pack the Windows folder
-        run: cd dist/MoneyMakingMachine-Windows && zip -q ../MoneyMakingMachine-Windows.zip "Afterwedd Setup.exe"
+        run: cd dist/Afterwedd-Windows && zip -q ../Afterwedd-Windows.zip "Afterwedd Setup.exe"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.v.outputs.ver }}
@@ -192,4 +192,4 @@ jobs:
           body_path: RELEASE_NOTES.md
           files: |
             dist/**/*.dmg
-            dist/MoneyMakingMachine-Windows.zip
+            dist/Afterwedd-Windows.zip
