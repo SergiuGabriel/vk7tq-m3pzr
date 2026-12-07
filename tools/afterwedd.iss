@@ -35,3 +35,4 @@ Name: "{autodesktop}\Afterwedd"; Filename: "{app}\Afterwedd.exe"
 
 [Run]
 Filename: "{app}\Afterwedd.exe"; Description: "Open Afterwedd"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Afterwedd.exe"; Flags: nowait; Check: WizardSilent
