@@ -6,8 +6,8 @@
   function say(t){ if(st) st.textContent=t; }
   if (typeof require==="undefined"){ say("Node.js is not enabled: reinstall the bridge from Afterwedd > Settings."); return; }
   var fs=require("fs"), path=require("path"), os=require("os"), cp=require("child_process");
-  var BASE=process.platform==="win32" ? path.join(process.env.APPDATA||os.homedir(), "MoneyMakingMachine Bridge")
-                                        : path.join(os.homedir(), "Library", "Application Support", "MoneyMakingMachine Bridge");
+  var BASE=process.platform==="win32" ? path.join(process.env.APPDATA||os.homedir(), "Afterwedd Bridge")
+                                        : path.join(os.homedir(), "Library", "Application Support", "Afterwedd Bridge");
   var JOBS=path.join(BASE,"jobs"), DONE=path.join(BASE,"done");
   try{ fs.mkdirSync(JOBS,{recursive:true}); fs.mkdirSync(DONE,{recursive:true}); }catch(e){}
   try{ fs.writeFileSync(path.join(BASE,"alive"), String(Date.now())); }catch(e){}

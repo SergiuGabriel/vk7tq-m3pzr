@@ -54,6 +54,7 @@ jobs:
           python tools/filmstyle_check.pyc
           python tools/cancel_check.pyc
           python tools/selection_check.pyc
+          python tools/datamove_check.pyc
           python tools/shootplan_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
@@ -125,6 +126,7 @@ jobs:
           python tools/filmstyle_check.pyc
           python tools/cancel_check.pyc
           python tools/selection_check.pyc
+          python tools/datamove_check.pyc
           python tools/shootplan_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
