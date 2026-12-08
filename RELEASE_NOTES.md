@@ -1,13 +1,7 @@
 ## English
-- Multicam / Synchronize export no longer freezes the window: it runs in the background with progress and a Cancel button, and every file's details come from the app's cache instead of being read again.
-- No more clips overlapping each other on the same track in the exported XML (Premiere and DaVinci): a clip that would start before the previous one ends starts right after it.
-- The export says clearly which version was saved: the Auto Edit cut, your version from the editor, or the full synced clips.
-- Maximising or enlarging the window no longer freezes the app for seconds.
-- The Info pages no longer show test pictures.
+- Overnight queue and Sync + Auto Edit: a project that is already synced, with no file added or changed, is not synced again. When its Auto Edit is also done, the queue skips it; a button press asks before making the Auto Edit again.
+- Files the sync had left out (extra recorder tracks, files that are not footage) no longer make the app think the project needs a new sync.
 
 ## Română
-- Exportul din Multicam / Sincronizare nu mai blochează fereastra: rulează în fundal, cu progres și buton de Anulare, iar detaliile fiecărui fișier vin din memoria aplicației, nu sunt citite din nou.
-- Nu mai apar clipuri suprapuse pe aceeași pistă în XML-ul exportat (Premiere și DaVinci): un clip care ar începe înainte să se termine cel dinainte începe imediat după el.
-- Exportul spune clar ce versiune s-a salvat: tăietura Auto Edit, versiunea ta din editor sau clipurile întregi sincronizate.
-- Maximizarea sau mărirea ferestrei nu mai blochează aplicația câteva secunde.
-- Paginile din Info nu mai arată imagini de test.
+- Coada de noapte și Sync + Auto Edit: un proiect deja sincronizat, fără fișiere noi sau schimbate, nu mai e sincronizat din nou. Dacă și Auto Edit-ul e făcut, coada îl sare; la apăsarea butonului aplicația întreabă înainte să refacă Auto Edit-ul.
+- Fișierele lăsate deoparte de sincronizare (piste în plus ale recorderului, fișiere care nu sunt filmări) nu mai fac aplicația să creadă că proiectul trebuie sincronizat din nou.
