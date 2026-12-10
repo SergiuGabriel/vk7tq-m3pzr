@@ -39,6 +39,16 @@ jobs:
           pip install numba scipy tiktoken more-itertools
           python -c "import mlx.core, mlx_whisper, mlx_whisper.timing, numba, scipy; print('mlx ok')"
           echo "MLX_FLAGS=--collect-all mlx --collect-all mlx_whisper --collect-all tiktoken --hidden-import tiktoken_ext.openai_public --collect-all llvmlite --collect-submodules numba" >> "$GITHUB_ENV"
+      - name: Voice in 30 languages (VoxCPM2 through mlx-audio, Apple Silicon only; if it fails the voice stays ro / en)
+        if: ${{ matrix.mlx }}
+        continue-on-error: true
+        run: |
+          # mlx-audio WITHOUT its dependencies: the app gives VoxCPM2 its tokenizer itself (no transformers)
+          pip install mlx-audio==0.6.10 --no-deps
+          python -c "import mlx_audio.tts.models.voxcpm2, mlx_audio.tts.utils, mlx_audio.quantization.modelopt; print('vox ok')"
+          # mlx_audio.registry lists its own folders when it is imported: the package must also be there as files
+          MA=$(python -c "import mlx_audio, os; print(os.path.dirname(mlx_audio.__file__))")
+          echo "MLX_FLAGS=$MLX_FLAGS --collect-submodules mlx_audio.tts.models.voxcpm2 --collect-submodules mlx_audio.quantization --hidden-import mlx_audio.tts.utils --hidden-import mlx_audio.tts.models.base --hidden-import mlx_audio.utils --hidden-import mlx_audio.dsp --hidden-import mlx_audio.registry --hidden-import mlx_audio.resample --hidden-import mlx_audio.audio_io --add-data $MA:mlx_audio" >> "$GITHUB_ENV"
       - name: Story XML structure test (stops the build if it differs from the reference)
         env: { PYTHONIOENCODING: utf-8 }
         run: |

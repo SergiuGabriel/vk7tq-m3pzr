@@ -1,21 +1,17 @@
 ## English
-- Synchronize, rebuilt to match Syncaila: every camera stays on its own track and every clip keeps the order of its files. Clips the sound confirms land exactly where they belong.
-- Clips the sound could not confirm (a drone with no sound, a clip filmed while the recorder was off) are placed at the time they were filmed and coloured Rose in the XML, so you see at once what to check.
-- A recorder that splits its recording into several files is joined back without a gap, and a camera clock that passes midnight during the day no longer sends clips to the wrong day.
-- Short clips of 1-2 seconds are now searched by their sound too.
-- The two lavaliers stay separate, and the copy of the recorder's mix is no longer taken as an extra source.
-- New: click a clip on the sync map to see why it is where it is, and fix it right there (put it by its clock, move it to another camera, or leave it out).
-- The report next to the XML now says how long the sync took and gives a clear reason for every clip that is not sure (for example "only 0.1 s long, too short to hear").
-- The time left on the progress bar no longer says "almost done" in the middle of a job.
-- New page Voice (BETA): read a text aloud, separate the voice from the music, remove the noise, see who speaks when, and make a translated voice-over.
+- Voice page, redone and simpler: drop a clip, a recorder file or a whole folder and pick one of four tools. The results go to Downloads › Afterwedd Voice, never into your footage folders.
+- Clean the sound, made for lavaliers: room noise, hiss and rustle out, the electric hum (50 / 60 Hz) only when there is one, rumble and clicks (wind, the mic touched, steps), and an even level for video (-16 LUFS).
+- Camera files with several sound tracks (Sony FX6 / FX3): the cleaning and the separation now use the lavalier track, not the far camera microphone.
+- Translate an interview from any language into any language, on this computer: subtitles in both languages (.srt) and a text with both, line by line.
+- And a voice in the new language if you want it: the person's own voice in 30 languages on a Mac with Apple Silicon (Romanian: a standard voice). The background goes down under the new voice by itself.
+- Who speaks when: a list of who speaks from when to when, with subtitles.
+- Translations into Romanian always use the correct ș and ț.
 
 ## Română
-- Sincronizarea refăcută ca Syncaila: fiecare cameră rămâne pe pista ei și fiecare clip păstrează ordinea fișierelor lui. Clipurile pe care le confirmă sunetul ajung exact unde trebuie.
-- Clipurile pe care sunetul nu le poate confirma (o dronă fără sunet, un clip filmat când recorderul era oprit) sunt puse la ora la care au fost filmate și colorate Rose în XML, ca să vezi imediat ce e de verificat.
-- Un recorder care își împarte înregistrarea în mai multe fișiere e lipit la loc fără pauză, iar ceasul unei camere care trece de miezul nopții în timpul zilei nu mai trimite clipuri în altă zi.
-- Și clipurile scurte, de 1-2 secunde, sunt căutate acum după sunet.
-- Cele două lavaliere rămân separate, iar copia mixului de pe recorder nu mai e luată drept sursă în plus.
-- Nou: dai click pe un clip din harta sincronizării și vezi de ce e acolo, apoi îl corectezi pe loc (îl pui după ceasul lui, îl muți pe altă cameră sau îl scoți).
-- Raportul de lângă XML spune acum cât a durat sincronizarea și dă un motiv clar pentru fiecare clip nesigur (de exemplu „doar 0,1 s, prea scurt ca să se audă ceva”).
-- Timpul rămas din bara de progres nu mai scrie „aproape gata” la jumătatea procesului.
-- Pagină nouă Voce (BETA): citește un text cu voce tare, separă vocea de muzică, scoate zgomotul, arată cine vorbește când și face o voce tradusă.
+- Pagina Voce, refăcută și mai simplă: tragi un clip, un fișier de recorder sau un folder întreg și alegi una din patru unelte. Rezultatele ajung în Downloads › Afterwedd Voice, niciodată în folderele cu filmări.
+- Curăță sunetul, făcut pentru lavaliere: scoate zgomotul de sală, fâșâitul și foșnetul, bâzâitul de curent (50 / 60 Hz) doar când există, bubuitul și pocniturile (vânt, microfonul atins, pași) și aduce volumul la nivelul pentru video (-16 LUFS).
+- Fișierele de cameră cu mai multe piste de sunet (Sony FX6 / FX3): curățarea și separarea folosesc acum pista lavalierei, nu microfonul camerei, care e departe.
+- Tradu un interviu din orice limbă în orice limbă, pe calculatorul tău: subtitrări în ambele limbi (.srt) și un text cu amândouă, rând cu rând.
+- Și o voce în limba nouă, dacă vrei: chiar vocea omului, în 30 de limbi, pe un Mac cu Apple Silicon (în română: o voce standard). Fundalul coboară singur sub vocea nouă.
+- Cine vorbește când: o listă cu cine vorbește, de când până când, cu subtitrări.
+- Traducerile în română folosesc mereu ș și ț corecte.
