@@ -10,7 +10,7 @@ permissions:
   id-token: write     # GitHub's signed token that proves to afterwedd.com this is the build of this repo
 env:
   PYI: >-
-    pyinstaller --noconfirm --windowed --name Afterwedd --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
+    pyinstaller --noconfirm --windowed --name Afterwedd --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av --collect-all sherpa_onnx
     --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick
     --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg --hidden-import PySide6.QtNetwork
 jobs:
@@ -47,6 +47,8 @@ jobs:
           python tools/transcribe_check.pyc
           python tools/daymap_check.pyc
           python tools/party_check.pyc
+          python tools/intake_check.pyc
+          python tools/mxfaudio_check.pyc
           python tools/timeline_import_check.pyc
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
@@ -56,6 +58,7 @@ jobs:
           python tools/selection_check.pyc
           python tools/datamove_check.pyc
           python tools/shootplan_check.pyc
+          python tools/voice_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
@@ -119,6 +122,8 @@ jobs:
           python tools/transcribe_check.pyc
           python tools/daymap_check.pyc
           python tools/party_check.pyc
+          python tools/intake_check.pyc
+          python tools/mxfaudio_check.pyc
           python tools/timeline_import_check.pyc
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
@@ -128,6 +133,7 @@ jobs:
           python tools/selection_check.pyc
           python tools/datamove_check.pyc
           python tools/shootplan_check.pyc
+          python tools/voice_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc

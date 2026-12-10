@@ -7,3 +7,4 @@ tokenizers
 certifi
 opencv-python-headless
 faster-whisper
+sherpa-onnx
