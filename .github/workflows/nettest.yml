@@ -1,0 +1,9 @@
+name: nettest
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://afterwedd.com/files/latest.json https://afterwedd.com/api/v1/health; do
+            echo "== $u"; curl -s -m 20 -A Afterwedd -D - -o b.txt "$u" | grep -iE "^(HTTP|server|content-type)"; head -c 200 b.txt; echo; done
