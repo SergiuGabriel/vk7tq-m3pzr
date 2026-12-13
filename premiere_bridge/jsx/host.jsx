@@ -37,13 +37,24 @@ var MMMBridge = (function(){
       var f=new File(path);
       if (!f.exists) return js({ok:false, msg:"The XML is not on this computer: "+path});
       var before=seqIds();
-      var ok=app.project.importFiles([f.fsName], true, app.project.rootItem, false);
+      // v8.0: everything of the XML goes into ONE bin (Premiere makes a new clip for every file of an XML; in the
+      // project's root they mixed with his own bins); the sequence is moved back to the root, in sight
+      var root=app.project.rootItem, bin=null, bname="Afterwedd · "+(name||f.name.replace(/\.xml$/i,"")), n=1, t=bname;
+      var taken=function(nm){ for (var c=0;c<root.children.numItems;c++){ if (root.children[c].name==nm) return true; } return false; };
+      while (taken(t)){ n++; t=bname+" ("+n+")"; }
+      try{ bin=root.createBin(t); }catch(eb){ bin=null; }
+      var ok=app.project.importFiles([f.fsName], true, bin||root, false);
       var seq=null, i, s;
       for (i=0;i<app.project.sequences.numSequences;i++){
         s=app.project.sequences[i];
         if (!before[s.sequenceID]){ if (!seq || s.name==name) seq=s; }
       }
       if (!seq) return js({ok:false, msg:"Premiere imported the XML but no new sequence appeared."});
+      try{ if (bin && seq.projectItem) seq.projectItem.moveBin(root); }catch(em){}
+      // v8.0 (owner tested Edit > Consolidate Duplicates on his Premiere: the sequence stays the same): the clips of the
+      // XML that are already in the project are merged into the ones he has; an empty Afterwedd bin is removed
+      try{ app.project.consolidateDuplicates(); }catch(ec){}
+      try{ if (bin && bin.children && bin.children.numItems == 0) bin.deleteBin(); }catch(ed){}
       app.project.openSequence(seq.sequenceID);
       return js({ok:true, seq:seq.sequenceID, name:seq.name});
     }catch(e){ return js({ok:false, msg:"Import failed: "+e.toString()}); }
