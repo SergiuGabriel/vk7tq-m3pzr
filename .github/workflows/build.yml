@@ -53,6 +53,7 @@ jobs:
         env: { PYTHONIOENCODING: utf-8 }
         run: |
           python tools/story_check.pyc
+          python tools/modeluse_check.pyc
           python tools/speakers_check.pyc
           python tools/transcribe_check.pyc
           python tools/daymap_check.pyc
@@ -128,6 +129,7 @@ jobs:
         env: { PYTHONIOENCODING: utf-8 }
         run: |
           python tools/story_check.pyc
+          python tools/modeluse_check.pyc
           python tools/speakers_check.pyc
           python tools/transcribe_check.pyc
           python tools/daymap_check.pyc
