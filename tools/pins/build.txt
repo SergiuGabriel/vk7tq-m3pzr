@@ -1,0 +1,15 @@
+# Build tools only (never in the app). Exact versions so two builds of one version are the same.
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+altgraph==0.17.5
+macholib==1.16.4; sys_platform == "darwin"
+pefile==2024.8.26; sys_platform == "win32"
+pywin32-ctypes==0.2.3; sys_platform == "win32"
+nuitka==4.4.3
+ordered-set==4.1.0
+zstandard==0.26.0
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12
+pillow==13.0.0
+setuptools==84.2.1

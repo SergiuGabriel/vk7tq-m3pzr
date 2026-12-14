@@ -1,0 +1,15 @@
+# Apple Silicon only: the speech engine and the voice on the graphics chip (installed with --no-deps).
+mlx==0.32.5
+mlx-metal==0.32.5
+mlx-whisper==0.4.3
+mlx-audio==0.6.10
+numba==0.68.1
+llvmlite==0.50.0
+scipy==1.18.1
+tiktoken==0.14.0
+more-itertools==11.2.1
+regex==2026.12.10
+requests==2.34.2
+urllib3==2.8.0
+charset-normalizer==3.5.3
+idna==3.22
