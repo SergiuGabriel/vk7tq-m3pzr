@@ -115,6 +115,8 @@ jobs:
         run: python tools/bundle_check.py dist/Afterwedd.app/Contents/MacOS/Afterwedd dist/Afterwedd.app
       - name: Every binary runs on the macOS we promise (stops the build otherwise)
         run: python tools/minos_check.py dist/Afterwedd.app
+      - name: One copy of every shared library that gives all its users need (v8.1.2, libharfbuzz broke cv2)
+        run: python tools/dylib_dupes.py dist/Afterwedd.app
       - name: Check bundled FFmpeg and ad-hoc sign
         run: |
           find dist/Afterwedd.app -name 'ffmpeg*' -type f
@@ -124,6 +126,8 @@ jobs:
           # v8.1.0: macOS itself says "needs macOS 14 or later" instead of the app dying at start
           plutil -replace LSMinimumSystemVersion -string "$MINOS" dist/Afterwedd.app/Contents/Info.plist
           codesign --force --deep -s - dist/Afterwedd.app
+      - name: Every needed part loads inside the finished app (stops the build otherwise)
+        run: MMM_PARTS_CHECK=1 dist/Afterwedd.app/Contents/MacOS/Afterwedd
       - name: Create DMG
         run: |
           mkdir stage && cp -R dist/Afterwedd.app stage/ && ln -s /Applications stage/Applications
