@@ -12,8 +12,9 @@
   try{ fs.mkdirSync(JOBS,{recursive:true}); fs.mkdirSync(DONE,{recursive:true}); }catch(e){}
   try{ fs.writeFileSync(path.join(BASE,"alive"), String(Date.now())); }catch(e){}
   var busy=false, lastAct=0;
-  // a job left half-done by a closed Premiere (claimed more than 15 min ago) is put back
-  try{ fs.readdirSync(JOBS).forEach(function(f){ if(/\.run$/.test(f)){ var x=path.join(JOBS,f); if(Date.now()-fs.statSync(x).mtimeMs>900000) fs.renameSync(x, x.replace(/\.run$/,".json")); } }); }catch(e){}
+  // v1.0.7: a job left half-done by a closed Premiere is NOT run again (it came in again after every restart);
+  // Afterwedd offers "Send again" itself
+  try{ fs.readdirSync(JOBS).forEach(function(f){ if(/\.run$/.test(f)){ var x=path.join(JOBS,f); if(Date.now()-fs.statSync(x).mtimeMs>900000){ try{ fs.writeFileSync(path.join(DONE,f.replace(/\.run$/,".json")), JSON.stringify({ok:false,expired:true,msg:"Stopped when Premiere closed."})); }catch(e2){} fs.unlinkSync(x); } } }); }catch(e){}
 
   function ev(code){ return new Promise(function(res){ cs.evalScript(code, function(r){ var o=null; try{ o=JSON.parse(r); }catch(e){ o={ok:false,msg:String(r)}; } res(o); }); }); }
   function q(s){ return '"'+String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"'; }
@@ -83,6 +84,8 @@
         try{ fs.renameSync(src, run); }catch(e){ continue; }      // the other copy took it
         var id=files[i].replace(/\.json$/,""), job=null;
         try{ job=JSON.parse(fs.readFileSync(run,"utf8")); }catch(e){ finish(id,{ok:false,msg:"Unreadable job."}); try{ fs.unlinkSync(run); }catch(e2){} continue; }
+        var lim = job.until || (fs.statSync(run).mtimeMs + 900000);
+        if (Date.now() > lim){ finish(id,{ok:false,expired:true,msg:"Not imported: it waited more than 15 minutes."}); try{ fs.unlinkSync(run); }catch(e2){} continue; }
         var info=await ev("MMMBridge.info()");
         if (!info || !info.project){ fs.renameSync(run, src); say("Open a project in Premiere: Afterwedd is waiting to import "+path.basename(job.xml||"")); continue; }
         var res;
