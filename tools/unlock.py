@@ -16,7 +16,8 @@ import urllib.request
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-SERVER = "https://afterwedd.com/api/v1/build-key"
+SERVERS = ("https://api.afterwedd.com/api/v1/build-key",   # 2026-12-20: the host's bot check is off on api.
+           "https://afterwedd.com/api/v1/build-key")
 AUDIENCE = "afterwedd-build"
 
 
@@ -41,8 +42,16 @@ def main(blob="src.bin", dest="."):
         raise SystemExit("unlock: no GitHub OIDC token here (permissions: id-token: write is needed)")
     tok = _get(urllib.request.Request(url + "&audience=" + AUDIENCE, headers={
         "Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}), what="github token")["value"]
-    ans = _get(urllib.request.Request(SERVER, data=json.dumps({"token": tok}).encode(), headers={
-        "Content-Type": "application/json", "User-Agent": "afterwedd-build/1"}), what="afterwedd.com key")
+    ans = None
+    for i, srv in enumerate(SERVERS):
+        try:
+            ans = _get(urllib.request.Request(srv, data=json.dumps({"token": tok}).encode(), headers={
+                "Content-Type": "application/json", "User-Agent": "afterwedd-build/1"}),
+                tries=4 if i < len(SERVERS) - 1 else 8, what=srv.split("/")[2] + " key")
+            break
+        except SystemExit:
+            if i == len(SERVERS) - 1:
+                raise
     key = base64.b64decode(ans["key"])
     data = open(blob, "rb").read()
     if data[:4] != b"AWS1":
