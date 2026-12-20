@@ -218,6 +218,9 @@ def selftest():
     print("minos check self test OK")
 
 
+SUBS_MAC = (15, 0)
+
+
 def main(argv):
     if "--selftest" in argv:
         selftest()
@@ -241,6 +244,12 @@ def main(argv):
     pt = pins_text()
     excused = [b for b in bad if known(b[0], pt)]
     bad = [b for b in bad if not known(b[0], pt)]
+    # The Subtitles page (the owner's Subtitra 1.2.0, unchanged): its whisper.node is built for macOS 15. The page itself
+    # checks the macOS version (subtitles.why_not, SUBS_MAC) and says so; the rest of Afterwedd keeps requires.json.
+    subs = [b for b in bad if "subtitra/" in b[0].replace(os.sep, "/") and tuple(int(x) for x in b[2].split(".")[:2]) <= SUBS_MAC]
+    bad = [b for b in bad if b not in subs]
+    for rel, arch, v in subs:
+        print(f"  Subtitles page only (it asks for macOS {SUBS_MAC[0]} itself): macOS {v} ({arch}): {rel}")
     if excused:
         print(f"  {len(excused)} binaries excused (checked by hand for their pinned version, see KNOWN): "
               + ", ".join(sorted({b[0].replace(os.sep, '/').split('/')[-1] for b in excused}))[:400])

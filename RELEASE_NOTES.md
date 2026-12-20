@@ -1,13 +1,10 @@
 ## English
-- The sound of cameras with 4 audio channels (Sony FX6 and any camera recorded the same way) is now the same in every export: two stereo tracks, channels 1+2 and 3+4, like in Long Film. This applies to Multicam, Synchronize and Selection exports too (Selection used to keep only channel 1).
-- Multicam: clips the Auto Edit could not use (placed by their camera's clock, or filmed when the recorder was off) now keep their picture on their camera's track, not only their sound.
-- Multicam: the alternative shots on the top track come into Premiere switched off, clip by clip (they were on).
-- Drone clips without sound are no longer "Media Offline" in Premiere, and they keep their camera's colour instead of red.
-- Files made by the Voice page are no longer taken as footage when they sit inside a wedding folder.
+- New page: Subtitles. Automatic subtitles for any clip, with the time of every word: drop a video, press Transcribe, fix the text, pick a style, export SRT / VTT / ASS / TXT or a video with the subtitles burned in. Mixed Romanian / English interviews work, and with two microphones it listens to both. It is our subtitle app Subtitra, the same engine and the same styles, now inside Afterwedd (Mac with Apple Silicon and macOS 15 or newer, and Windows).
+- Subtitles: "Romanian letters" with or without diacritics, for fonts that have no ă, ș, ț.
+- Subtitles: translation into other languages on your computer, or with Claude using your own key.
 
 ## Română
-- Sunetul camerelor cu 4 canale (Sony FX6 și orice cameră care înregistrează la fel) e acum la fel în toate exporturile: două piste stereo, canalele 1+2 și 3+4, ca în Long Film. Se aplică și la Multicam, Sincronizare și Selecție (Selecția păstra doar canalul 1).
-- Multicam: clipurile pe care Auto Edit nu le-a putut folosi (puse după ceasul camerei sau filmate când recorderul era oprit) își păstrează acum și imaginea pe pista camerei, nu doar sunetul.
-- Multicam: cadrele de rezervă de pe pista de sus intră în Premiere dezactivate, fiecare clip (erau active).
-- Clipurile de dronă fără sunet nu mai apar „Media Offline” în Premiere și își păstrează culoarea camerei în loc de roșu.
-- Fișierele făcute de pagina Voice nu mai sunt luate drept footage când stau într-un folder de nuntă.
+- Pagină nouă: Subtitrări. Subtitrări automate pentru orice clip, cu timpul fiecărui cuvânt: tragi un video, apeși Transcrie, corectezi textul, alegi un stil și exporți SRT / VTT / ASS / TXT sau un video cu subtitrarea arsă. Merg și interviurile amestecate română / engleză, iar cu două microfoane le ascultă pe amândouă. Este aplicația noastră de subtitrare Subtitra, același motor și aceleași stiluri, acum în Afterwedd (Mac cu Apple Silicon și macOS 15 sau mai nou, și Windows).
+- Subtitrări: „Litere românești” cu sau fără diacritice, pentru fonturile care nu au ă, ș, ț.
+- Subtitrări: traducere în alte limbi pe calculatorul tău sau cu Claude, cu cheia ta.
+- Subtitrări: tot ecranul e în română când Afterwedd e pus pe română.

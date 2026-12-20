@@ -18,7 +18,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 KEEP = {"main.py", "make_icons.py"}
-NOT_HIDDEN = {"__future__", "PySide6.QtWebEngineCore", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.Qt3DCore", "torch"}
+NOT_HIDDEN = {"__future__", "PySide6.Qt3DCore", "torch"}     # v8.2: QtWebEngine is used (the Subtitles page)
 
 
 def app_modules(root="."):

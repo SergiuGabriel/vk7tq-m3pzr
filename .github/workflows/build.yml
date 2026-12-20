@@ -11,7 +11,7 @@ permissions:
 env:
   PYI: >-
     pyinstaller --noconfirm --windowed --name Afterwedd --collect-all imageio_ffmpeg --collect-all onnxruntime --collect-all tokenizers --collect-data certifi --collect-all cv2 --collect-all faster_whisper --collect-all ctranslate2 --collect-all av --collect-all sherpa_onnx
-    --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick
+    --hidden-import PySide6.QtWebEngineWidgets --hidden-import PySide6.QtWebEngineCore --hidden-import PySide6.QtWebChannel
     --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg --hidden-import PySide6.QtNetwork
 jobs:
   mac:
@@ -60,6 +60,25 @@ jobs:
           # mlx_audio.registry lists its own folders when it is imported: the package must also be there as files
           MA=$(python -c "import mlx_audio, os; print(os.path.dirname(mlx_audio.__file__))")
           echo "MLX_FLAGS=$MLX_FLAGS --collect-submodules mlx_audio.tts.models.voxcpm2 --collect-submodules mlx_audio.quantization --hidden-import mlx_audio.tts.utils --hidden-import mlx_audio.tts.models.base --hidden-import mlx_audio.utils --hidden-import mlx_audio.dsp --hidden-import mlx_audio.registry --hidden-import mlx_audio.resample --hidden-import mlx_audio.audio_io --add-data $MA:mlx_audio" >> "$GITHUB_ENV"
+      - name: Subtitles = the owner's Subtitra 1.2.0 engine, unchanged (Apple Silicon only, like Subtitra itself)
+        if: ${{ matrix.mlx }}
+        run: |
+          # the exact Node Subtitra is built with; its packages exactly as its package-lock.json says
+          curl -fsSL https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz | tar xz -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/node-v22.24.0-darwin-arm64/bin:$PATH"
+          node -v
+          cd subtitra
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          # not used in Afterwedd: the small Whisper models + NLLB (src/worker.mjs), other platforms' engines
+          rm -rf node_modules/@huggingface node_modules/onnxruntime-node node_modules/onnxruntime-web node_modules/onnxruntime-common node_modules/sharp node_modules/@img
+          rm -rf node_modules/@fugood/node-whisper-linux-* node_modules/@fugood/node-whisper-*-cuda node_modules/@fugood/node-whisper-*-vulkan node_modules/@fugood/node-whisper-wasm node_modules/@fugood/node-whisper-win32-* node_modules/sherpa-onnx-linux-* node_modules/sherpa-onnx-win-* node_modules/sherpa-onnx-darwin-x64
+          mkdir -p bin vendor/mac && cp "$(command -v node)" bin/node
+          # the same FFmpeg build Subtitra ships (ffmpeg-static 5.3.0)
+          (mkdir -p "$RUNNER_TEMP/ffs" && cd "$RUNNER_TEMP/ffs" && npm init -y >/dev/null && npm i ffmpeg-static@5.3.0 --no-audit --no-fund)
+          cp "$RUNNER_TEMP/ffs/node_modules/ffmpeg-static/ffmpeg" vendor/mac/ffmpeg && chmod +x bin/node vendor/mac/ffmpeg
+          ./bin/node -e "require('@fugood/whisper.node'); require('sherpa-onnx-node'); console.log('subtitra engine ok')"
+          du -sh .
+          echo "SUBS_FLAGS=--add-data subtitra:subtitra" >> "$GITHUB_ENV"
       - name: Story XML structure test (stops the build if it differs from the reference)
         env: { PYTHONIOENCODING: utf-8 }
         run: |
@@ -102,6 +121,7 @@ jobs:
           python tools/replay_check.pyc
           python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
+          python tools/subtitles_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -110,7 +130,7 @@ jobs:
         run: |
           python tools/licence_check.pyc
           python tools/ui_click_check.pyc
-      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
+      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS $SUBS_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd.app/Contents/MacOS/Afterwedd dist/Afterwedd.app
       - name: Every binary runs on the macOS we promise (stops the build otherwise)
@@ -121,6 +141,7 @@ jobs:
         run: |
           find dist/Afterwedd.app -name 'ffmpeg*' -type f
           chmod +x dist/Afterwedd.app/Contents/Resources/imageio_ffmpeg/binaries/ffmpeg* || true
+          chmod +x dist/Afterwedd.app/Contents/Resources/subtitra/bin/node dist/Afterwedd.app/Contents/Resources/subtitra/vendor/mac/ffmpeg || true
           plutil -replace NSAppSleepDisabled -bool YES dist/Afterwedd.app/Contents/Info.plist
           plutil -replace LSAppNapIsDisabled -bool YES dist/Afterwedd.app/Contents/Info.plist
           # v8.1.0: macOS itself says "needs macOS 14 or later" instead of the app dying at start
@@ -149,6 +170,22 @@ jobs:
           pip install -r tools/pins/build.txt
       - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
         run: python tools/unlock.py
+      - name: Subtitles = the owner's Subtitra 1.2.0 engine, unchanged
+        shell: bash
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/node.zip" https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip
+          (cd "$RUNNER_TEMP" && 7z x -y node.zip >/dev/null)
+          export PATH="$RUNNER_TEMP/node-v22.24.0-win-x64:$PATH"
+          node -v
+          cd subtitra
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          rm -rf node_modules/@huggingface node_modules/onnxruntime-node node_modules/onnxruntime-web node_modules/onnxruntime-common node_modules/sharp node_modules/@img
+          rm -rf node_modules/@fugood/node-whisper-linux-* node_modules/@fugood/node-whisper-*-cuda node_modules/@fugood/node-whisper-*-vulkan node_modules/@fugood/node-whisper-wasm node_modules/@fugood/node-whisper-darwin-* node_modules/sherpa-onnx-linux-* node_modules/sherpa-onnx-darwin-* node_modules/sherpa-onnx-win-arm64 node_modules/sherpa-onnx-win-ia32
+          mkdir -p bin vendor/win && cp "$RUNNER_TEMP/node-v22.24.0-win-x64/node.exe" bin/node.exe
+          (mkdir -p "$RUNNER_TEMP/ffs" && cd "$RUNNER_TEMP/ffs" && npm init -y >/dev/null && npm i ffmpeg-static@5.3.0 --no-audit --no-fund)
+          cp "$RUNNER_TEMP/ffs/node_modules/ffmpeg-static/ffmpeg.exe" vendor/win/ffmpeg.exe
+          ./bin/node.exe -e "require('@fugood/whisper.node'); require('sherpa-onnx-node'); console.log('subtitra engine ok')"
+          du -sh .
       - name: Story XML structure test (stops the build if it differs from the reference)
         env: { PYTHONIOENCODING: utf-8 }
         run: |
@@ -191,6 +228,7 @@ jobs:
           python tools/replay_check.pyc
           python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
+          python tools/subtitles_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -200,7 +238,7 @@ jobs:
           python tools/licence_check.pyc
           python tools/ui_click_check.pyc
       - shell: bash
-        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" main.py
+        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" --add-data "subtitra;subtitra" main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd/Afterwedd.exe dist/Afterwedd
       - name: Windows installer (Inno Setup; the zip holds only "Afterwedd Setup.exe")
