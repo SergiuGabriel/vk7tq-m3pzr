@@ -20,7 +20,7 @@ SERVER = "https://afterwedd.com/api/v1/build-key"
 AUDIENCE = "afterwedd-build"
 
 
-def _get(req, tries=8):
+def _get(req, tries=8, what=""):
     for k in range(tries):
         body = b""
         try:
@@ -28,9 +28,10 @@ def _get(req, tries=8):
                 body = r.read()
                 return json.loads(body)
         except Exception as e:                       # a slow / busy host: try again (the Windows runner once got an
-            print(f"unlock: try {k + 1}: {e} {body[:200]!r}", flush=True)     # empty answer 4 times in 30 s)
+            print(f"unlock: {what} try {k + 1}: {e} {body[:200]!r}", flush=True)     # empty answer 4 times in 30 s)
             if k == tries - 1:
-                raise SystemExit(f"unlock: {e}")
+                print(f"unlock: {what} last answer: {body[:1500]!r}", flush=True)
+                raise SystemExit(f"unlock: {what}: {e}")
             time.sleep(min(30, 5 * (k + 1)))
 
 
@@ -39,9 +40,9 @@ def main(blob="src.bin", dest="."):
     if not url:
         raise SystemExit("unlock: no GitHub OIDC token here (permissions: id-token: write is needed)")
     tok = _get(urllib.request.Request(url + "&audience=" + AUDIENCE, headers={
-        "Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}))["value"]
+        "Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}), what="github token")["value"]
     ans = _get(urllib.request.Request(SERVER, data=json.dumps({"token": tok}).encode(), headers={
-        "Content-Type": "application/json", "User-Agent": "afterwedd-build/1"}))
+        "Content-Type": "application/json", "User-Agent": "afterwedd-build/1"}), what="afterwedd.com key")
     key = base64.b64decode(ans["key"])
     data = open(blob, "rb").read()
     if data[:4] != b"AWS1":
