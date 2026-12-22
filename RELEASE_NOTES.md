@@ -1,7 +1,13 @@
 ## English
-- Sound mix in DaVinci Resolve: in v8.3.0 the volume points did not arrive in Resolve, so every clip kept its first volume. Now they arrive exactly where they should be. If you exported a mix for DaVinci with v8.3.0, export it again. Premiere was not affected.
-- In DaVinci the clips of the mixed tracks come in linked to each other: run Workspace > Scripts > Afterwedd - Clip colours once and they are free (the same script puts the colours on the clips).
+- A new Home: every tool in one circle, around your last wedding. A light goes round and shows them one by one; hold the mouse on a tool and the middle says what it does, click and it opens.
+- A click in the middle takes you straight back to your last wedding. Drop a wedding folder on the circle and a Long Film starts.
+- It is quick: Home opens as fast as before, and the light stops by itself while a job runs or when Effects are off (Settings > Look).
+- Prefer the old one? Edit Home > Layout: Circle, Last wedding, Two ways, or your own. A Home you arranged yourself stays as you made it.
+- Edit time: in a narrow card the projects now show under the bars.
 
 ## Română
-- Mixajul sunetului în DaVinci Resolve: în v8.3.0 punctele de volum nu ajungeau în Resolve, așa că fiecare clip rămânea cu primul lui volum. Acum ajung exact unde trebuie. Dacă ai exportat un mixaj pentru DaVinci cu v8.3.0, exportă-l din nou. Premiere nu a fost afectat.
-- În DaVinci, clipurile de pe pistele mixate vin legate între ele: rulează o dată Workspace > Scripts > Afterwedd - Clip colours și sunt libere (același script pune și culorile pe clipuri).
+- O Acasă nouă: toate uneltele într-un cerc, în jurul ultimei tale nunți. O lumină merge în cerc și le arată pe rând; ții mouse-ul pe o unealtă și mijlocul îți spune ce face, dai click și se deschide.
+- Un click în mijloc te duce direct înapoi la ultima nuntă. Tragi folderul unei nunți pe cerc și pornește un Long Film.
+- E rapidă: Acasă se deschide la fel de repede ca înainte, iar lumina se oprește singură cât rulează un proces sau când Efectele sunt oprite (Setări > Aspect).
+- Îți plăcea mai mult cea veche? Editează Acasă > Așezare: Cerc, Ultima nuntă, Două căi sau a ta. O Acasă aranjată de tine rămâne cum ai făcut-o.
+- Timp de editare: într-un card îngust, proiectele apar acum sub bare.
