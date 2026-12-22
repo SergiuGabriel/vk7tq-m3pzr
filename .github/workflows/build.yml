@@ -154,6 +154,9 @@ jobs:
           chmod +x dist/Afterwedd.app/Contents/Resources/subtitra/bin/node dist/Afterwedd.app/Contents/Resources/subtitra/vendor/mac/ffmpeg || true
           plutil -replace NSAppSleepDisabled -bool YES dist/Afterwedd.app/Contents/Info.plist
           plutil -replace LSAppNapIsDisabled -bool YES dist/Afterwedd.app/Contents/Info.plist
+          V="$(tr -d 'v\n' < VERSION)"     # Finder and the crash reports say the real version, not 0.0.0
+          plutil -replace CFBundleShortVersionString -string "$V" dist/Afterwedd.app/Contents/Info.plist
+          plutil -replace CFBundleVersion -string "$V" dist/Afterwedd.app/Contents/Info.plist
           # v8.1.0: macOS itself says "needs macOS 14 or later" instead of the app dying at start
           plutil -replace LSMinimumSystemVersion -string "$MINOS" dist/Afterwedd.app/Contents/Info.plist
           codesign --force --deep -s - dist/Afterwedd.app
