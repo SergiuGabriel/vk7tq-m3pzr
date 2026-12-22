@@ -102,6 +102,16 @@ jobs:
           python tools/datamove_check.pyc
           python tools/shootplan_check.pyc
           python tools/voice_check.pyc
+          python tools/delivery_check.pyc
+          python tools/homegrid_check.pyc
+          python tools/freeze_check.pyc
+          python tools/soundmix_check.pyc
+          python tools/labels_check.pyc
+          python tools/dayreport_check.pyc
+          python tools/disks_check.pyc
+          python tools/podcast_check.pyc
+          python tools/reel24_check.pyc
+          python tools/camera_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc
@@ -209,6 +219,16 @@ jobs:
           python tools/datamove_check.pyc
           python tools/shootplan_check.pyc
           python tools/voice_check.pyc
+          python tools/delivery_check.pyc
+          python tools/homegrid_check.pyc
+          python tools/freeze_check.pyc
+          python tools/soundmix_check.pyc
+          python tools/labels_check.pyc
+          python tools/dayreport_check.pyc
+          python tools/disks_check.pyc
+          python tools/podcast_check.pyc
+          python tools/reel24_check.pyc
+          python tools/camera_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
           python tools/sync2_check.pyc

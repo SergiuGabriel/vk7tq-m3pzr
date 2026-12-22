@@ -121,7 +121,7 @@
       <linked>"0"</linked>
       <parameters>
         <__Embed>"1"</__Embed>
-        <__Preset>"/Users/sergiugabriel/Documents/ 2025 luts/Avengers Endgame - S-Log3.cube"</__Preset>
+        <__Preset>"look.cube"</__Preset>
       </parameters>
     </shader>
     <shader>
@@ -148,7 +148,7 @@
       <linked>"0"</linked>
       <parameters>
         <LookColorSpace>"cdc49134-211e-f02a-9af0-a4e119768173"</LookColorSpace>
-        <LUT>"/Users/sergiugabriel/Documents/ 2025 luts/Avengers Endgame - S-Log3.cube"</LUT>
+        <LUT>"look.cube"</LUT>
       </parameters>
     </shader>
     <shader>
@@ -490,7 +490,7 @@
   </keyframe>
   <embeddedlut>
     <hash>6928C168E9C9742261E8274CA5F5F498</hash>
-    <filename>/Users/sergiugabriel/Documents/ 2025 luts/Avengers Endgame - S-Log3.cube</filename>
+    <filename>look.cube</filename>
   </embeddedlut>
   <properties>
   </properties>

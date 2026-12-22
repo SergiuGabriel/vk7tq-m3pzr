@@ -1,0 +1,62 @@
+
+	<VideoFilterComponent ObjectID="@0@" ClassID="d10da199-beea-4dd1-b941-ed3a78766d50" Version="9">
+		<Component Version="7">
+			<Params Version="1">
+				<Param Index="0" ObjectRef="@1@"/>
+				<Param Index="1" ObjectRef="@2@"/>
+				<Param Index="2" ObjectRef="@3@"/>
+				<Param Index="3" ObjectRef="@4@"/>
+				<Param Index="4" ObjectRef="@5@"/>
+				<Param Index="5" ObjectRef="@6@"/>
+			</Params>
+			<ID>4</ID>
+			<DisplayName>Crop</DisplayName>
+		</Component>
+		<MatchName>AE.ADBE AECrop</MatchName>
+		<VideoFilterType>2</VideoFilterType>
+	</VideoFilterComponent>
+	<VideoComponentParam ObjectID="@1@" ClassID="fe47129e-6c94-4fc0-95d5-c056a517aaf3" Version="10">
+		<Name>Left</Name>
+		<ParameterID>1</ParameterID>
+		<StartKeyframe>-91445760000000000,0.,0,0,0,0,0,0</StartKeyframe>
+		<LowerBound>0</LowerBound>
+		<UpperBound>100</UpperBound>
+	</VideoComponentParam>
+	<VideoComponentParam ObjectID="@2@" ClassID="fe47129e-6c94-4fc0-95d5-c056a517aaf3" Version="10">
+		<Name>Top</Name>
+		<ParameterID>2</ParameterID>
+		<StartKeyframe>-91445760000000000,@CROP@.,0,0,0,0,0,0</StartKeyframe>
+		<CurrentValue>@CROP@</CurrentValue>
+		<LowerBound>0</LowerBound>
+		<UpperBound>100</UpperBound>
+	</VideoComponentParam>
+	<VideoComponentParam ObjectID="@3@" ClassID="fe47129e-6c94-4fc0-95d5-c056a517aaf3" Version="10">
+		<Name>Right</Name>
+		<ParameterID>3</ParameterID>
+		<StartKeyframe>-91445760000000000,0.,0,0,0,0,0,0</StartKeyframe>
+		<LowerBound>0</LowerBound>
+		<UpperBound>100</UpperBound>
+	</VideoComponentParam>
+	<VideoComponentParam ObjectID="@4@" ClassID="fe47129e-6c94-4fc0-95d5-c056a517aaf3" Version="10">
+		<Name>Bottom</Name>
+		<ParameterID>4</ParameterID>
+		<StartKeyframe>-91445760000000000,@CROP@.,0,0,0,0,0,0</StartKeyframe>
+		<CurrentValue>@CROP@</CurrentValue>
+		<LowerBound>0</LowerBound>
+		<UpperBound>100</UpperBound>
+	</VideoComponentParam>
+	<VideoComponentParam ObjectID="@5@" ClassID="cc12343e-f113-4d3b-ae05-b287db77d461" Version="10">
+		<Name> </Name>
+		<ParameterID>5</ParameterID>
+		<StartKeyframe>-91445760000000000,false,0,0,0,0,0,0</StartKeyframe>
+	</VideoComponentParam>
+	<VideoComponentParam ObjectID="@6@" ClassID="6e02e8bb-2569-46b2-8ab1-4ab11c43e9c8" Version="10">
+		<Name>Edge Feather</Name>
+		<LowerUIBound>-100</LowerUIBound>
+		<ParameterID>6</ParameterID>
+		<UpperUIBound>100</UpperUIBound>
+		<ParameterControlType>1</ParameterControlType>
+		<StartKeyframe>-91445760000000000,0,0,0,0,0,0,0</StartKeyframe>
+		<LowerBound>-30000</LowerBound>
+		<UpperBound>30000</UpperBound>
+	</VideoComponentParam>
