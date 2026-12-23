@@ -91,7 +91,7 @@ jobs:
           python tools/daymap_check.pyc
           python tools/party_check.pyc
           python tools/intake_check.pyc
-          python tools/mxfaudio_check.pyc
+          python tools/soundread_check.pyc
           python tools/timeline_import_check.pyc
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
@@ -104,6 +104,9 @@ jobs:
           python tools/voice_check.pyc
           python tools/delivery_check.pyc
           python tools/homegrid_check.pyc
+          python tools/homeclock_check.pyc
+          python tools/homemine_check.pyc
+          python tools/glow_check.pyc
           python tools/freeze_check.pyc
           python tools/soundmix_check.pyc
           python tools/labels_check.pyc
@@ -114,6 +117,9 @@ jobs:
           python tools/camera_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
+          python tools/solo_check.pyc
+          python tools/longfolder_check.pyc
+          python tools/newuser_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
@@ -211,7 +217,7 @@ jobs:
           python tools/daymap_check.pyc
           python tools/party_check.pyc
           python tools/intake_check.pyc
-          python tools/mxfaudio_check.pyc
+          python tools/soundread_check.pyc
           python tools/timeline_import_check.pyc
           python tools/camera_formats_check.pyc
           python tools/diagnose_check.pyc
@@ -224,6 +230,9 @@ jobs:
           python tools/voice_check.pyc
           python tools/delivery_check.pyc
           python tools/homegrid_check.pyc
+          python tools/homeclock_check.pyc
+          python tools/homemine_check.pyc
+          python tools/glow_check.pyc
           python tools/freeze_check.pyc
           python tools/soundmix_check.pyc
           python tools/labels_check.pyc
@@ -234,6 +243,9 @@ jobs:
           python tools/camera_check.pyc
           python tools/order_check.pyc
           python tools/director_split_check.pyc
+          python tools/solo_check.pyc
+          python tools/longfolder_check.pyc
+          python tools/newuser_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
