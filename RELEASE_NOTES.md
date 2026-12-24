@@ -1,15 +1,15 @@
 ## English
-- My disks: a second copy is now compared file by file, by name and exact size. A green ✓ = every camera and sound file is in two places. Orange = files are missing: a click shows which ones, by name.
-- New: Check every byte. The app reads both copies whole and tells you whether they are the same to the last byte (✓✓). If you stop it, next time it goes on from there.
-- The space of every disk is as exact as in Finder and Explorer, with what is free.
-- Fixed: some SSDs were taken for camera cards and were missing from My disks. The app now goes by the name of the device, not by its size, and tells you which cards it leaves out.
-- Fixed: a hard disk could be in the list twice.
-- Card Offload recognises cards the same way: a work SSD is not offered as a card.
+- Long Film has a new progress screen. You see the whole day on one map: the sync, then the moments, with pictures from your own wedding above them. The good shots fall out of every clip and the film builds itself below. At the end the finished film runs past once.
+- Moments you switched off before the Build stay off. What the app learned from your corrections no longer puts a church shot in the middle of the party.
+- "Move the selected clips to" offers only the moments of this wedding, plus Interview (stays out of the film, for you to place).
+- Clips by moment: one notch of the wheel moves one row.
+- Fixed: a tripod camera with one long clip of the party, started after a break, could end up in "Groom and bride". It is the party now.
+- While a job runs, the project says "Building now…" instead of "Not built yet".
 
 ## Română
-- Discurile mele: a doua copie e comparată acum fișier cu fișier, după nume și mărimea exactă. ✓ verde = tot ce e filmat și înregistrat e în două locuri. Portocaliu = lipsesc fișiere: un click ți le arată pe nume.
-- Nou: Verifică tot conținutul. Aplicația citește ambele copii în întregime și îți spune dacă sunt identice până la ultimul byte (✓✓). Dacă o oprești, data viitoare continuă de unde a rămas.
-- Spațiul fiecărui disc e la fel de exact ca în Finder și Explorer, cu locul liber.
-- Reparat: unele SSD-uri erau luate drept carduri de cameră și lipseau din Discurile mele. Acum aplicația se uită la numele aparatului, nu la mărime, și îți spune ce carduri lasă afară.
-- Reparat: un hard disk putea să apară de două ori în listă.
-- Și Descărcare carduri recunoaște cardurile la fel: un SSD de lucru nu mai e propus drept card.
+- Long Film are un ecran nou cât lucrează. Vezi toată ziua pe o hartă: sincronizarea, apoi momentele, cu poze din nunta ta deasupra. Cadrele bune cad din fiecare clip și filmul se construiește singur dedesubt. La sfârșit, filmul gata trece o dată prin fața ta.
+- Momentele pe care le-ai oprit înainte de construire rămân oprite. Ce a învățat aplicația din corecturile tale nu mai pune un cadru de biserică în mijlocul petrecerii.
+- „Mută clipurile selectate în" îți dă doar momentele nunții ăsteia, plus Interviu (rămâne în afara filmului, îl pui tu unde vrei).
+- Clipuri pe momente: o treaptă de rotiță mută un singur rând.
+- Reparat: o cameră pe trepied cu un singur clip lung de la petrecere, pornită după o pauză, putea ajunge la „Mirele și mireasa". Acum e la petrecere.
+- Cât lucrează, proiectul scrie „Se construiește acum…", nu „Încă nu e construit".
