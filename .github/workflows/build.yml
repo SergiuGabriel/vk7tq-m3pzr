@@ -120,6 +120,8 @@ jobs:
           python tools/solo_check.pyc
           python tools/longfolder_check.pyc
           python tools/newuser_check.pyc
+          python tools/norecorder_check.pyc
+          python tools/live_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
@@ -246,6 +248,8 @@ jobs:
           python tools/solo_check.pyc
           python tools/longfolder_check.pyc
           python tools/newuser_check.pyc
+          python tools/norecorder_check.pyc
+          python tools/live_check.pyc
           python tools/sync2_check.pyc
           python tools/bridge_check.pyc
           python tools/licence_check.pyc
