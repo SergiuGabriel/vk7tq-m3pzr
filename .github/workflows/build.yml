@@ -39,6 +39,8 @@ jobs:
           pip install -r tools/pins/build.txt
       - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
         run: python tools/unlock.py
+      - name: "The Upscaler's own programs (Mac: Core ML, Windows: DirectML)"
+        run: python tools/up_build.py
       - name: Fast speech engine on the graphics chip (Apple Silicon only; if it fails the app keeps faster-whisper)
         if: ${{ matrix.mlx }}
         continue-on-error: true
@@ -141,6 +143,9 @@ jobs:
           python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
           python tools/subtitles_check.pyc
+          python tools/upscale_check.pyc
+          python tools/straighten_check.pyc
+          python tools/straighten_pages_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -149,7 +154,7 @@ jobs:
         run: |
           python tools/licence_check.pyc
           python tools/ui_click_check.pyc
-      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS $SUBS_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
+      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS $SUBS_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --add-binary "native/awup:native" --osx-bundle-identifier com.moneymakingmachine.app main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd.app/Contents/MacOS/Afterwedd dist/Afterwedd.app
       - name: Every binary runs on the macOS we promise (stops the build otherwise)
@@ -192,6 +197,8 @@ jobs:
           pip install -r tools/pins/build.txt
       - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
         run: python tools/unlock.py
+      - name: "The Upscaler's own programs (Mac: Core ML, Windows: DirectML)"
+        run: python tools/up_build.py
       - name: Subtitles = the owner's Subtitra 1.2.0 engine, unchanged
         shell: bash
         run: |
@@ -270,6 +277,9 @@ jobs:
           python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
           python tools/subtitles_check.pyc
+          python tools/upscale_check.pyc
+          python tools/straighten_check.pyc
+          python tools/straighten_pages_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -279,9 +289,17 @@ jobs:
           python tools/licence_check.pyc
           python tools/ui_click_check.pyc
       - shell: bash
-        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" --add-data "subtitra;subtitra" main.py
+        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" --add-data "subtitra;subtitra" --add-data "ort_card;ort_card" main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd/Afterwedd.exe dist/Afterwedd
+      - name: Every needed part loads inside the finished app (stops the build otherwise)
+        shell: pwsh
+        env: { MMM_PARTS_CHECK: "1", PYTHONIOENCODING: utf-8 }
+        run: |
+          $exe = (Get-ChildItem dist -Recurse -Filter Afterwedd.exe | Select-Object -First 1).FullName
+          $p = Start-Process -FilePath $exe -Wait -PassThru -RedirectStandardOutput parts.txt -RedirectStandardError parts_err.txt
+          Get-Content parts.txt, parts_err.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
       - name: Windows installer (Inno Setup; the zip holds only "Afterwedd Setup.exe")
         shell: pwsh
         run: |
