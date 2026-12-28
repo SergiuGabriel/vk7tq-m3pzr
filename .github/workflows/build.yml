@@ -129,6 +129,7 @@ jobs:
           python tools/solo_check.pyc
           python tools/longfolder_check.pyc
           python tools/newuser_check.pyc
+          python tools/layitems_check.pyc
           python tools/norecorder_check.pyc
           python tools/live_check.pyc
           python tools/film_check.pyc
@@ -153,6 +154,9 @@ jobs:
           python tools/upscale_check.pyc
           python tools/straighten_check.pyc
           python tools/straighten_pages_check.pyc
+      - name: What macOS wrote down about a check that fell
+        if: ${{ failure() }}
+        run: python tools/crash_said.py
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -264,6 +268,7 @@ jobs:
           python tools/solo_check.pyc
           python tools/longfolder_check.pyc
           python tools/newuser_check.pyc
+          python tools/layitems_check.pyc
           python tools/norecorder_check.pyc
           python tools/live_check.pyc
           python tools/film_check.pyc
