@@ -5,8 +5,14 @@ on:
   push:
     branches: [main, ui-test]   # ui-test: a test build (artifacts only, never a Release)
   workflow_dispatch:
+    inputs:
+      from_run:                 # v8.9.0: publish the installers of a finished ui-test run, the very files that were opened and tested; nothing is built again
+        description: "The id of the tested ui-test run (empty = build now)"
+        required: false
+        default: ""
 permissions:
   contents: write
+  actions: read
   id-token: write     # GitHub's signed token that proves to afterwedd.com this is the build of this repo
 env:
   PYI: >-
@@ -15,6 +21,7 @@ env:
     --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg --hidden-import PySide6.QtNetwork
 jobs:
   mac:
+    if: ${{ !inputs.from_run }}
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +46,8 @@ jobs:
           pip install -r tools/pins/build.txt
       - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
         run: python tools/unlock.py
+      - name: "The Upscaler's own programs (Mac: Core ML, Windows: DirectML)"
+        run: python tools/up_build.py
       - name: Fast speech engine on the graphics chip (Apple Silicon only; if it fails the app keeps faster-whisper)
         if: ${{ matrix.mlx }}
         continue-on-error: true
@@ -141,6 +150,9 @@ jobs:
           python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
           python tools/subtitles_check.pyc
+          python tools/upscale_check.pyc
+          python tools/straighten_check.pyc
+          python tools/straighten_pages_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -149,7 +161,7 @@ jobs:
         run: |
           python tools/licence_check.pyc
           python tools/ui_click_check.pyc
-      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS $SUBS_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --osx-bundle-identifier com.moneymakingmachine.app main.py
+      - run: ${{ env.PYI }} $(cat pyi_hidden.txt) $MLX_FLAGS $SUBS_FLAGS --exclude-module torch --icon icon.icns --add-data "icon.png:." --add-data "assets:assets" --add-data "premiere_bridge:premiere_bridge" --add-binary "native/awup:native" --osx-bundle-identifier com.moneymakingmachine.app main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd.app/Contents/MacOS/Afterwedd dist/Afterwedd.app
       - name: Every binary runs on the macOS we promise (stops the build otherwise)
@@ -181,6 +193,7 @@ jobs:
           name: Afterwedd-${{ matrix.name }}
           path: Afterwedd-${{ matrix.name }}.dmg
   windows:
+    if: ${{ !inputs.from_run }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -192,6 +205,8 @@ jobs:
           pip install -r tools/pins/build.txt
       - name: Unlock the app source (key from afterwedd.com, only for this repo's runs)
         run: python tools/unlock.py
+      - name: "The Upscaler's own programs (Mac: Core ML, Windows: DirectML)"
+        run: python tools/up_build.py
       - name: Subtitles = the owner's Subtitra 1.2.0 engine, unchanged
         shell: bash
         run: |
@@ -270,6 +285,9 @@ jobs:
           python tools/anywedding_check.pyc
           python tools/ui_click_check.pyc
           python tools/subtitles_check.pyc
+          python tools/upscale_check.pyc
+          python tools/straighten_check.pyc
+          python tools/straighten_pages_check.pyc
       - run: python make_icons.py
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
@@ -279,9 +297,17 @@ jobs:
           python tools/licence_check.pyc
           python tools/ui_click_check.pyc
       - shell: bash
-        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" --add-data "subtitra;subtitra" main.py
+        run: ${{ env.PYI }} $(cat pyi_hidden.txt) --icon icon.ico --add-data "icon.png;." --add-data "assets;assets" --add-data "premiere_bridge;premiere_bridge" --add-data "subtitra;subtitra" --add-data "ort_card;ort_card" main.py
       - name: The app in the bundle is machine code only
         run: python tools/bundle_check.py dist/Afterwedd/Afterwedd.exe dist/Afterwedd
+      - name: Every needed part loads inside the finished app (stops the build otherwise)
+        shell: pwsh
+        env: { MMM_PARTS_CHECK: "1", PYTHONIOENCODING: utf-8 }
+        run: |
+          $exe = (Get-ChildItem dist -Recurse -Filter Afterwedd.exe | Select-Object -First 1).FullName
+          $p = Start-Process -FilePath $exe -Wait -PassThru -RedirectStandardOutput parts.txt -RedirectStandardError parts_err.txt
+          Get-Content parts.txt, parts_err.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
       - name: Windows installer (Inno Setup; the zip holds only "Afterwedd Setup.exe")
         shell: pwsh
         run: |
@@ -297,7 +323,7 @@ jobs:
   release:
     # every build on main is published as a GitHub Release named after the app version (VER in app.py),
     # so the app's "Check for updates" finds it and the DMG can be downloaded without logging in
-    if: github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (inputs.from_run || needs.mac.result == 'success' && needs.windows.result == 'success') }}
     needs: [mac, windows]
     runs-on: ubuntu-latest
     steps:
@@ -305,8 +331,19 @@ jobs:
       - name: Read the version
         id: v
         run: echo "ver=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
+      - name: The tested run is a good one, and made from the same files
+        if: ${{ inputs.from_run }}
+        env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.from_run }}" }
+        run: |
+          read -r end sha <<< "$(gh run view "$RUN" --json conclusion,headSha -q '[.conclusion,.headSha]|join(" ")')"
+          test "$end" = success
+          git fetch -q --depth 1 origin "$sha"
+          test "$(git rev-parse "$sha^{tree}")" = "$(git rev-parse "HEAD^{tree}")"
       - uses: actions/download-artifact@v4
-        with: { path: dist }
+        with:
+          path: dist
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Pack the Windows folder
         run: cd dist/Afterwedd-Windows && zip -q ../Afterwedd-Windows.zip "Afterwedd Setup.exe"
       - uses: softprops/action-gh-release@v2
