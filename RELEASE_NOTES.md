@@ -1,27 +1,15 @@
 ## English
-- Upscaler: Clearsky is more than three times as fast, with the same picture. On a MacBook Pro with M1 Pro an hour of Full HD film is ready in about an hour and 40 minutes, less with black bars; it used to take more than five hours.
-- Upscaler: a new option, Rescue, for very damaged clips: from WhatsApp, from old phones, from tapes. It takes away the blocks, the noise and the dirty edges first, then makes the picture twice as big.
-- Upscaler: Clearsky also makes 8K out of a film that is already 4K.
-- Upscaler: Clearsky has its own Noise reduction. It starts on Normal, which keeps about half of the grain of your film. Off keeps all of it, Best takes all of it away. The detail is the same with all three.
-- Upscaler: History, at the top right of the page: every film you made, how many pictures a second it ran at, how long it took and when it was ready.
-- Upscaler: a line under every function says what it does, and Info explains each of them.
-- Upscaler: Clearsky works on every computer. Without a graphics card that can carry it the work is slow, and the app tells you first how long it would take. On Windows a good card now does more of the work itself.
-- Upscaler: a film from a phone, which skips pictures now and then, comes out with a steady number of pictures a second. Every picture stays, at its own time.
-- Upscaler: films from cameras that write .MTS files and from old tapes (.MPG) keep their picture and sound exactly together, also when you stop the work and go on later.
-- Upscaler: if the disk with your film goes away while it works (a cable that was touched), it waits two minutes for it and goes on by itself. If the disk does not come back, everything that was done is kept.
-- Windows: the app always reads videos with its own FFmpeg now, also when another program has left an old one on the computer.
-- Windows: the music and the sound effects of a blueprint are found now.
+- If the disk with your footage goes away while the app reads from it (a cable that was touched, a hub that started again), every tool now waits two minutes for it and goes on by itself: Selection, Synchronize, Multicam, Long Film, Teaser Studio, Podcast, Transcribe. If the disk does not come back, the app says so and keeps everything that was done. Until now a clip that was being read at that moment could be remembered only in part.
+- Updates: on a Mac, Download and install does everything from now on. The app closes, puts the new version in its place and opens again where you were; nothing has to be dragged into Applications any more.
+- Updates: the app updates itself while you are away, as it should. The window about the new version kept it waiting for an answer, so a computer left on over night stayed on the old version.
+- Fixed: closing the app while it was looking for a new version or downloading one could end with the message that it quit unexpectedly.
+- Transcribe: Cancel stops the work at once again.
+- Mac: after this update macOS asks one more time for access to your folders and disks. It then remembers your answer, also after the next updates.
 
 ## Română
-- Upscaler: Clearsky e de peste trei ori mai rapid, cu aceeași imagine. Pe un MacBook Pro cu M1 Pro, o oră de film Full HD e gata în cam o oră și 40 de minute, mai puțin dacă are dungi negre; înainte ținea peste cinci ore.
-- Upscaler: o opțiune nouă, Rescue, pentru clipuri foarte stricate: de pe WhatsApp, de pe telefoane vechi, de pe casete. Întâi scoate pătratele, zgomotul și marginile murdare, apoi face imaginea de două ori mai mare.
-- Upscaler: Clearsky face și 8K dintr-un film care e deja 4K.
-- Upscaler: Clearsky are reducerea lui de zgomot. Pornește pe Normal, care lasă cam jumătate din granulația filmului. Oprit o lasă pe toată, Maxim o scoate pe toată. Detaliul e același la toate trei.
-- Upscaler: Istoric, în dreapta sus pe pagină: fiecare film făcut, cu câte cadre pe secundă a mers, cât a durat și când a fost gata.
-- Upscaler: sub fiecare funcție scrie ce face, iar în Info e explicată fiecare.
-- Upscaler: Clearsky merge pe orice calculator. Fără o placă video care să-l ducă merge încet, iar aplicația îți spune înainte cât ar dura. Pe Windows, o placă video bună face acum mai mult din treabă.
-- Upscaler: o filmare de pe telefon, care mai sare câte un cadru, iese cu un număr fix de cadre pe secundă. Rămân toate cadrele, fiecare la timpul lui.
-- Upscaler: la filmele de pe camere care scriu fișiere .MTS și de pe casete vechi (.MPG), imaginea și sunetul rămân exact împreună, și când oprești și continui mai târziu.
-- Upscaler: dacă discul cu filmul dispare în timpul lucrului (un cablu atins), îl așteaptă două minute și continuă singur. Dacă discul nu revine, tot ce era gata rămâne.
-- Windows: aplicația citește mereu filmările cu FFmpeg-ul ei, și când alt program a lăsat unul vechi pe calculator.
-- Windows: muzica și efectele de sunet ale unui blueprint sunt găsite acum.
+- Dacă discul cu filmările dispare în timp ce aplicația citește de pe el (un cablu atins, un hub care repornește), fiecare unealtă îl așteaptă acum două minute și continuă singură: Selecție, Sincronizare, Multicam, Long Film, Teaser Studio, Podcast, Transcriere. Dacă discul nu revine, aplicația îți spune și păstrează tot ce era gata. Până acum, clipul care se citea chiar atunci putea fi ținut minte doar pe jumătate.
+- Actualizări: pe Mac, „Descarcă și instalează” face de acum totul. Aplicația se închide, pune versiunea nouă la locul ei și se redeschide unde erai; nu mai tragi nimic în Applications.
+- Actualizări: aplicația se actualizează singură cât ești plecat, cum trebuia. Fereastra despre versiunea nouă o ținea pe loc până răspundeai, așa că un calculator lăsat pornit peste noapte rămânea pe versiunea veche.
+- Reparat: dacă închideai aplicația în timp ce căuta sau descărca o versiune nouă, puteai primi mesajul că s-a închis neașteptat.
+- Transcriere: Anulează oprește iar lucrul imediat.
+- Mac: după actualizarea asta, macOS îți cere încă o dată acces la foldere și la discuri. Apoi ține minte răspunsul tău, și după următoarele actualizări.

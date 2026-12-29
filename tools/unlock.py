@@ -58,7 +58,7 @@ def main(blob="src.bin", dest="."):
         raise SystemExit("unlock: src.bin is not a source bundle")
     plain = AESGCM(key).decrypt(data[4:16], data[16:], data[:4])
     with tarfile.open(fileobj=io.BytesIO(plain)) as t:
-        t.extractall(dest, filter="data")
+        t.extractall(dest, members=[m for m in t.getmembers() if m.name != "mac_sign.p12" or sys.platform == "darwin"], filter="data")
         n = len(t.getnames())
     print(f"unlock: {n} source files")
 

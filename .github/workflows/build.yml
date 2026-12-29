@@ -152,6 +152,7 @@ jobs:
           python tools/ui_click_check.pyc
           python tools/subtitles_check.pyc
           python tools/upscale_check.pyc
+          python tools/disk_away_check.pyc
           python tools/straighten_check.pyc
           python tools/straighten_pages_check.pyc
       - name: What macOS wrote down about a check that fell
@@ -172,7 +173,7 @@ jobs:
         run: python tools/minos_check.py dist/Afterwedd.app
       - name: One copy of every shared library that gives all its users need (v8.1.2, libharfbuzz broke cv2)
         run: python tools/dylib_dupes.py dist/Afterwedd.app
-      - name: Check bundled FFmpeg and ad-hoc sign
+      - name: Check bundled FFmpeg, say the version, sign with our own certificate (macOS keeps what was allowed after an update)
         run: |
           find dist/Afterwedd.app -name 'ffmpeg*' -type f
           chmod +x dist/Afterwedd.app/Contents/Resources/imageio_ffmpeg/binaries/ffmpeg* || true
@@ -184,7 +185,7 @@ jobs:
           plutil -replace CFBundleVersion -string "$V" dist/Afterwedd.app/Contents/Info.plist
           # v8.1.0: macOS itself says "needs macOS 14 or later" instead of the app dying at start
           plutil -replace LSMinimumSystemVersion -string "$MINOS" dist/Afterwedd.app/Contents/Info.plist
-          codesign --force --deep -s - dist/Afterwedd.app
+          python tools/mac_sign.py dist/Afterwedd.app
       - name: Every needed part loads inside the finished app (stops the build otherwise)
         run: MMM_PARTS_CHECK=1 dist/Afterwedd.app/Contents/MacOS/Afterwedd
       - name: Create DMG
@@ -293,6 +294,7 @@ jobs:
           python tools/ui_click_check.pyc
           python tools/subtitles_check.pyc
           python tools/upscale_check.pyc
+          python tools/disk_away_check.pyc
           python tools/straighten_check.pyc
           python tools/straighten_pages_check.pyc
       - run: python make_icons.py
