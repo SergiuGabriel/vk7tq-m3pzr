@@ -15,11 +15,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def mac():
     out, src = os.path.join(ROOT, "native", "awup"), os.path.join(ROOT, "native", "awup.mm")
-    subprocess.run(["clang++", "-std=c++17", "-O3", "-fobjc-arc", "-Wall", "-mmacosx-version-min=14.0", "-arch", platform.machine()] +
-                   [q for f in ("Foundation", "CoreML", "CoreVideo", "IOSurface") for q in ("-framework", f)] + ["-o", out, src], check=True)
+    arch = (os.environ.get("AWUP_ARCH") or platform.machine()).split()
+    subprocess.run(["clang++", "-std=c++17", "-O3", "-fobjc-arc", "-Wall", "-mmacosx-version-min=14.0"] + [q for a in arch for q in ("-arch", a)] +
+                   [q for f in ("Foundation", "CoreML", "CoreVideo", "IOSurface", "Metal") for q in ("-framework", f)] + ["-o", out, src], check=True)
     if "--keep" not in sys.argv:
         os.remove(src)
-    print("native/awup:", os.path.getsize(out), "bytes,", platform.machine())
+    print("native/awup:", os.path.getsize(out), "bytes,", *arch)
 
 
 def windows():

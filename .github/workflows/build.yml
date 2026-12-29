@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       from_run:                 # v8.9.0: publish the installers of a finished ui-test run, the very files that were opened and tested; nothing is built again
-        description: "The id of the tested ui-test run (empty = build now)"
+        description: "The id of the tested ui-test run, or of several with a space between (empty = build now)"
         required: false
         default: ""
 permissions:
@@ -20,14 +20,12 @@ env:
     --hidden-import PySide6.QtWebEngineWidgets --hidden-import PySide6.QtWebEngineCore --hidden-import PySide6.QtWebChannel
     --exclude-module PySide6.Qt3DCore --hidden-import PySide6.QtMultimediaWidgets --hidden-import PySide6.QtSvg --hidden-import PySide6.QtNetwork
 jobs:
-  mac:
-    if: ${{ !inputs.from_run }}
+  mac:                          # "only apple" / "only intel" / "only windows" in the message of the commit: that one alone (a job GitHub had no machine for)
+    if: ${{ !inputs.from_run && !contains(github.event.head_commit.message, 'only windows') }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { runner: macos-15, name: "Apple-Silicon-M1-M2-M3-M4", mlx: true }
-          - { runner: macos-15-intel, name: "Mac-Intel", mlx: false }
+        include: ${{ fromJSON(contains(github.event.head_commit.message, 'only apple') && '[{"runner":"macos-15","name":"Apple-Silicon-M1-M2-M3-M4","mlx":true}]' || contains(github.event.head_commit.message, 'only intel') && '[{"runner":"macos-15-intel","name":"Mac-Intel","mlx":false}]' || '[{"runner":"macos-15","name":"Apple-Silicon-M1-M2-M3-M4","mlx":true},{"runner":"macos-15-intel","name":"Mac-Intel","mlx":false}]') }}
     runs-on: ${{ matrix.runner }}
     env:
       MINOS: "14.4"                      # = tools/pins/requires.json "mac" (minos_check reads that file)
@@ -48,6 +46,8 @@ jobs:
         run: python tools/unlock.py
       - name: "The Upscaler's own programs (Mac: Core ML, Windows: DirectML)"
         run: python tools/up_build.py
+      - name: The Upscaler answers on this Mac's chips (asked at once; the finished app is asked the same at the end)
+        run: python -c "import upscale; print('upscaler:', upscale.self_check())"
       - name: Fast speech engine on the graphics chip (Apple Silicon only; if it fails the app keeps faster-whisper)
         if: ${{ matrix.mlx }}
         continue-on-error: true
@@ -197,13 +197,14 @@ jobs:
           name: Afterwedd-${{ matrix.name }}
           path: Afterwedd-${{ matrix.name }}.dmg
   windows:
-    if: ${{ !inputs.from_run }}
+    if: ${{ !inputs.from_run && !contains(github.event.head_commit.message, 'only apple') && !contains(github.event.head_commit.message, 'only intel') }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12.10" }
       - name: The app's libraries, exact versions (tools/pins)
+        shell: bash                                   # (PowerShell goes on when a line of several fails: only bash stops)
         run: |
           pip install -r tools/pins/app.txt
           pip install -r tools/pins/build.txt
@@ -228,6 +229,7 @@ jobs:
           ./bin/node.exe -e "require('@fugood/whisper.node'); require('sherpa-onnx-node'); console.log('subtitra engine ok')"
           du -sh .
       - name: Story XML structure test (stops the build if it differs from the reference)
+        shell: bash                                   # until 29 Dec 2026 this ran in PowerShell, where a check that failed stopped nothing
         env: { PYTHONIOENCODING: utf-8 }
         run: |
           python tools/story_check.pyc
@@ -297,6 +299,7 @@ jobs:
       - name: Compile the app to machine code (Nuitka) and delete the source
         run: python tools/nk_build.py
       - name: Check the compiled app
+        shell: bash
         env: { PYTHONIOENCODING: utf-8 }
         run: |
           python tools/licence_check.pyc
@@ -336,19 +339,23 @@ jobs:
       - name: Read the version
         id: v
         run: echo "ver=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
-      - name: The tested run is a good one, and made from the same files
+      - name: The installers of the tested run (or runs, with a space between), made from the same files
         if: ${{ inputs.from_run }}
-        env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.from_run }}" }
+        env: { GH_TOKEN: "${{ github.token }}", RUNS: "${{ inputs.from_run }}" }
         run: |
-          read -r end sha <<< "$(gh run view "$RUN" --json conclusion,headSha -q '[.conclusion,.headSha]|join(" ")')"
-          test "$end" = success
-          git fetch -q --depth 1 origin "$sha"
-          test "$(git rev-parse "$sha^{tree}")" = "$(git rev-parse "HEAD^{tree}")"
+          for r in $RUNS; do
+            sha=$(gh run view "$r" --json headSha -q .headSha)
+            git fetch -q --depth 1 origin "$sha"
+            test -z "$(git diff --name-only "$sha" HEAD -- . ':(exclude).github/workflows' | tee /dev/stderr)"
+          done
+          for n in Afterwedd-Apple-Silicon-M1-M2-M3-M4 Afterwedd-Mac-Intel Afterwedd-Windows; do      # an installer is there only when every check of its machine passed: it is the last step
+            for r in $RUNS; do gh run download "$r" -n "$n" -D "dist/$n" && echo "$n: run $r" && break; done
+            test -n "$(ls "dist/$n")"
+          done
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.from_run }}
         with:
           path: dist
-          run-id: ${{ inputs.from_run || github.run_id }}
-          github-token: ${{ github.token }}
       - name: Pack the Windows folder
         run: cd dist/Afterwedd-Windows && zip -q ../Afterwedd-Windows.zip "Afterwedd Setup.exe"
       - uses: softprops/action-gh-release@v2
