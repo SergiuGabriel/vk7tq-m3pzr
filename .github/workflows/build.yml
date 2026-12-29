@@ -121,6 +121,8 @@ jobs:
           python tools/labels_check.pyc
           python tools/dayreport_check.pyc
           python tools/disks_check.pyc
+          python tools/diskfiles_check.pyc
+          python tools/cut_check.pyc
           python tools/podcast_check.pyc
           python tools/reel24_check.pyc
           python tools/camera_check.pyc
@@ -263,6 +265,8 @@ jobs:
           python tools/labels_check.pyc
           python tools/dayreport_check.pyc
           python tools/disks_check.pyc
+          python tools/diskfiles_check.pyc
+          python tools/cut_check.pyc
           python tools/podcast_check.pyc
           python tools/reel24_check.pyc
           python tools/camera_check.pyc
