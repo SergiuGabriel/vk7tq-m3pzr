@@ -1,23 +1,23 @@
 ## English
-- Fixed: Afterwedd could close by itself in the middle of an evening, after the second or third big job in a row (a Long Film Build, a Report after filming). This was the most serious fault we had, on Mac and on Windows.
-- Long Film, exported with one sequence per part: the last single black frames between two clips are gone. If you have such a film, export it again, no new Build needed.
-- Export to DaVinci, one file per part: one window for the whole film instead of one for every part, and what to choose in DaVinci's import window is said from the first file on.
-- Sync: a drone or a camera without sound goes to the right hour of the day again, also when the files of a lavalier or of another camera only carry the date they were copied.
-- Windows: the analysis takes the quicker of the two ways, the graphics card or the processor. It measures both once for every kind of video.
-- Windows: the subtitle editor opens in front of Afterwedd, and "Open video" starts in your own folders.
-- Subtitles: a transcription no longer slows down a Sync, an export or Premiere beside it.
-- Card Offload: a second copy adds to the report instead of replacing it, the message says how many files were already there, and a folder shows its own size.
-- My disks: no more red warnings about folders that belong to Windows. A disk that is asleep no longer holds the window.
-- Fixed: "Free up space…" did not open while something was running.
+- Transcribe on a Mac: about twice as fast, with the same words. It uses the graphics chip for several places of the recording at once.
+- Transcribe, new choice "The most precise (listens 5 times)": the same interview is heard five times, each time a little differently, and at every place stays the word most of them heard. On noisy interviews about a quarter to a third fewer wrong words. It takes about five times as long as Precise. After changing the precision you can transcribe the same files again.
+- Transcribe: very short words at the start of a sentence ("Nu", "N-am") could get lost, and the sentence said the opposite. They stay now.
+- Windows: Setup asks where to install Afterwedd, on any disk. To move an Afterwedd you already have, uninstall it (your projects stay) and run Setup again.
+- Free up space: "Keep them on another disk" moves the AI models, the analyses and the light copies to a disk you choose, on Windows and on a Mac. "Bring them back" undoes it.
+- Free up space also counts the models of the subtitle editor (almost 4 GB), and the total in Settings follows at once.
+- Fixed: Afterwedd could close by itself right after a Sync that ended while you were on another page, and then said the Sync had been cut off.
+- Sync: the files of a lavalier that carry the hour they were copied, not the hour they were recorded, are put next to the file of the same lavalier that the sound found.
+- Windows: the subtitle editor opens in front of Afterwedd the first time too.
+- Footage on a spinning disk is recognised more surely, and read by fewer jobs at once.
 
 ## Română
-- Reparat: Afterwedd se putea închide singur în mijlocul serii, după al doilea sau al treilea proces mare la rând (un Build de Long Film, un Raport după filmare). Era cea mai gravă greșeală pe care o aveam, și pe Mac, și pe Windows.
-- Long Film, exportat cu o secvență pentru fiecare parte: au dispărut și ultimele cadre negre dintre două clipuri. Dacă ai un film așa, exportă-l din nou, fără alt Build.
-- Export pentru DaVinci, cu un fișier pentru fiecare parte: o singură fereastră pentru tot filmul, nu câte una la fiecare parte, iar ce ai de ales în fereastra de import din DaVinci scrie de la primul fișier.
-- Sincronizare: o dronă sau o cameră fără sunet ajunge din nou la ora potrivită din zi, chiar dacă fișierele unei lavaliere sau ale altei camere au doar data la care au fost copiate.
-- Windows: analiza merge pe calea mai rapidă dintre placa video și procesor. Le măsoară o dată pe amândouă, pentru fiecare fel de video.
-- Windows: editorul de subtitrări se deschide în fața Afterwedd, iar „Deschide video” pornește din folderele tale.
-- Subtitrări: o transcriere nu mai încetinește o sincronizare, un export sau Premiere care merg în același timp.
-- Descărcare carduri: a doua copiere se adaugă la raport în loc să îl înlocuiască, mesajul spune câte fișiere erau deja acolo, iar un folder își arată mărimea lui.
-- Discurile mele: fără avertismente roșii pentru folderele care țin de Windows. Un disc care doarme nu mai blochează fereastra.
-- Reparat: „Eliberează spațiu…” nu se deschidea cât timp rula ceva.
+- Transcriere pe Mac: cam de două ori mai rapid, cu aceleași cuvinte. Placa grafică ascultă mai multe locuri din înregistrare deodată.
+- Transcriere, opțiune nouă „Cel mai precis (ascultă de 5 ori)”: același interviu e ascultat de cinci ori, de fiecare dată puțin altfel, și în fiecare loc rămâne cuvântul auzit de cele mai multe ori. La interviurile cu zgomot, cam cu un sfert până la o treime mai puține cuvinte greșite. Durează cam de cinci ori mai mult decât Precis. După ce schimbi precizia, poți transcrie din nou aceleași fișiere.
+- Transcriere: cuvintele foarte scurte de la începutul propoziției („Nu”, „N-am”) se puteau pierde, iar propoziția spunea invers. Acum rămân.
+- Windows: la instalare alegi unde se pune Afterwedd, pe orice disc. Ca să muți un Afterwedd deja instalat, îl dezinstalezi (proiectele rămân) și rulezi din nou instalarea.
+- Eliberează spațiu: „Ține-le pe alt disc” mută modelele AI, analizele și copiile ușoare pe discul ales de tine, pe Windows și pe Mac. „Adu-le înapoi” le readuce.
+- Eliberează spațiu numără și modelele editorului de subtitrări (aproape 4 GB), iar totalul din Setări se schimbă imediat.
+- Reparat: Afterwedd se putea închide singur imediat după o sincronizare care se termina cât erai pe altă pagină, iar apoi scria că sincronizarea a fost întreruptă.
+- Sincronizare: fișierele unei lavaliere care au ora la care au fost copiate, nu ora la care au fost înregistrate, sunt puse lângă fișierul aceleiași lavaliere pe care l-a găsit sunetul.
+- Windows: editorul de subtitrări se deschide în fața Afterwedd și prima dată.
+- Filmările de pe un hard disk cu platane sunt recunoscute mai sigur și citite de mai puține procese deodată.

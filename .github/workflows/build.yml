@@ -157,6 +157,9 @@ jobs:
           python tools/subtitles_check.pyc
           python tools/upscale_check.pyc
           python tools/disk_away_check.pyc
+          python tools/bigfiles_check.pyc
+          python tools/hearings_check.pyc
+          python tools/mlxfast_check.pyc
           python tools/straighten_check.pyc
           python tools/straighten_pages_check.pyc
       - name: What macOS wrote down about a check that fell
@@ -303,6 +306,9 @@ jobs:
           python tools/subtitles_check.pyc
           python tools/upscale_check.pyc
           python tools/disk_away_check.pyc
+          python tools/bigfiles_check.pyc
+          python tools/hearings_check.pyc
+          python tools/mlxfast_check.pyc
           python tools/straighten_check.pyc
           python tools/straighten_pages_check.pyc
       - run: python make_icons.py

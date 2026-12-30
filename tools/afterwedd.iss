@@ -10,7 +10,13 @@ AppPublisherURL=https://afterwedd.com
 DefaultDirName={localappdata}\Programs\Afterwedd
 DefaultGroupName=Afterwedd
 DisableProgramGroupPage=yes
-DisableDirPage=yes
+; v9.1.2 (owner 30 Dec 2026: "nu ma lasa sa il instalez unde vreau eu"): the folder is asked at the first installation; an update stays where
+; the app is (UsePreviousAppDir) and asks nothing. The big files: the app itself asks at its first start (bigfiles.py).
+DisableDirPage=auto
+UsePreviousAppDir=yes
+DirExistsWarning=no
+AppendDefaultDirName=yes
+UsedUserAreasWarning=no
 PrivilegesRequired=lowest
 OutputDir=..\dist
 OutputBaseFilename=Afterwedd Setup
