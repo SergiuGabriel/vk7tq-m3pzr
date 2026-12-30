@@ -132,6 +132,8 @@ jobs:
           python tools/longfolder_check.pyc
           python tools/newuser_check.pyc
           python tools/layitems_check.pyc
+          python tools/connect_check.pyc
+          python tools/winreport_check.pyc
           python tools/norecorder_check.pyc
           python tools/live_check.pyc
           python tools/film_check.pyc
@@ -276,6 +278,8 @@ jobs:
           python tools/longfolder_check.pyc
           python tools/newuser_check.pyc
           python tools/layitems_check.pyc
+          python tools/connect_check.pyc
+          python tools/winreport_check.pyc
           python tools/norecorder_check.pyc
           python tools/live_check.pyc
           python tools/film_check.pyc

@@ -1,21 +1,23 @@
 ## English
-- My disks: a new Files tab. Every disk you connect is read once and the names of all its files are kept in the app, so you can search them or look through the folders while the disk is in the drawer. You see on which disk a file is, and which other disk holds the same one. Only names, folders, sizes and dates are kept, and they stay on this computer.
-- Long Film, exported with one sequence per part: the first clip of a part could be missing, with black in its place, and a flash of black could stay between two clips. If you have such a film, export it again: every clip is there, no new Build needed.
-- Home, Edit time: a new Day view says how many hours you worked today, hour by hour and on which projects, and the arrows go to the days before. The week has the hours written above every day, and a click on a day opens it.
-- Upscaler: the line between before and after moves only when you click or drag it, no longer with a mouse that passes by. You can see the full picture, not only close up, and one button opens it over the whole window.
-- Upscaler: drag more films anywhere onto the page, also over the picture of the one that is open. Films you add while it works are made after the others, without another click.
-- Upscaler: Clearsky works faster on Macs with an Apple chip, with the same picture. A list of short clips goes from one film to the next without a pause in between.
-- Upscaler: the time an hour of film takes is measured on your computer with the option you chose. Until now it could remember a much slower time from an older version.
-- Exports straight into Premiere: one message when it goes and one when everything is in, instead of several for every sequence, and no false alarm while Premiere is still importing.
-- Fixed on Macs: the options on Card Offload and the last rows on Transcribe were pressed together, and the last text was cut in half.
+- Fixed: Afterwedd could close by itself in the middle of an evening, after the second or third big job in a row (a Long Film Build, a Report after filming). This was the most serious fault we had, on Mac and on Windows.
+- Long Film, exported with one sequence per part: the last single black frames between two clips are gone. If you have such a film, export it again, no new Build needed.
+- Export to DaVinci, one file per part: one window for the whole film instead of one for every part, and what to choose in DaVinci's import window is said from the first file on.
+- Sync: a drone or a camera without sound goes to the right hour of the day again, also when the files of a lavalier or of another camera only carry the date they were copied.
+- Windows: the analysis takes the quicker of the two ways, the graphics card or the processor. It measures both once for every kind of video.
+- Windows: the subtitle editor opens in front of Afterwedd, and "Open video" starts in your own folders.
+- Subtitles: a transcription no longer slows down a Sync, an export or Premiere beside it.
+- Card Offload: a second copy adds to the report instead of replacing it, the message says how many files were already there, and a folder shows its own size.
+- My disks: no more red warnings about folders that belong to Windows. A disk that is asleep no longer holds the window.
+- Fixed: "Free up space…" did not open while something was running.
 
 ## Română
-- Discurile mele: o filă nouă, Fișiere. Fiecare disc pe care îl conectezi e citit o dată, iar numele tuturor fișierelor rămân în aplicație, așa că poți căuta în ele sau te poți uita prin foldere și cât timp discul e în sertar. Vezi pe ce disc e un fișier și pe ce alt disc mai e același. Se păstrează doar nume, foldere, mărimi și date, și rămân pe calculatorul acesta.
-- Long Film, exportat cu o secvență pentru fiecare parte: primul clip al unei părți putea lipsi, cu negru în locul lui, iar între două clipuri putea rămâne o clipă de negru. Dacă ai un film așa, exportă-l din nou: ies toate clipurile, fără alt Build.
-- Acasă, Timp de editare: apasă Zi și vezi câte ore ai lucrat azi, oră cu oră și la ce proiecte, iar cu săgețile mergi la zilele dinainte. În Săptămână, orele stau scrise deasupra fiecărei zile, iar un click pe o zi o deschide.
-- Upscaler: linia dintre înainte și după se mută doar când dai click sau tragi de ea, nu și când treci cu mouse-ul pe deasupra. Poți vedea cadrul întreg, nu doar de aproape, iar un buton îl deschide pe toată fereastra.
-- Upscaler: mai tragi filme oriunde pe pagină, și peste imaginea celui deschis. Cele adăugate cât timp lucrează se fac după celelalte, fără alt click.
-- Upscaler: Clearsky lucrează mai repede pe Mac-urile cu cip Apple, cu aceeași imagine. O listă de clipuri scurte trece de la un film la altul fără pauză între ele.
-- Upscaler: cât durează o oră de film se măsoară pe calculatorul tău, cu opțiunea aleasă. Până acum putea ține minte un timp mult mai lung, dintr-o versiune mai veche.
-- Exporturi direct în Premiere: un mesaj când pleacă și unul când a intrat tot, în loc de câteva pentru fiecare secvență, și nicio alarmă falsă cât timp Premiere încă importă.
-- Reparat pe Mac: opțiunile din Descărcare carduri și ultimele rânduri din Transcriere erau înghesuite, iar ultimul text era tăiat pe jumătate.
+- Reparat: Afterwedd se putea închide singur în mijlocul serii, după al doilea sau al treilea proces mare la rând (un Build de Long Film, un Raport după filmare). Era cea mai gravă greșeală pe care o aveam, și pe Mac, și pe Windows.
+- Long Film, exportat cu o secvență pentru fiecare parte: au dispărut și ultimele cadre negre dintre două clipuri. Dacă ai un film așa, exportă-l din nou, fără alt Build.
+- Export pentru DaVinci, cu un fișier pentru fiecare parte: o singură fereastră pentru tot filmul, nu câte una la fiecare parte, iar ce ai de ales în fereastra de import din DaVinci scrie de la primul fișier.
+- Sincronizare: o dronă sau o cameră fără sunet ajunge din nou la ora potrivită din zi, chiar dacă fișierele unei lavaliere sau ale altei camere au doar data la care au fost copiate.
+- Windows: analiza merge pe calea mai rapidă dintre placa video și procesor. Le măsoară o dată pe amândouă, pentru fiecare fel de video.
+- Windows: editorul de subtitrări se deschide în fața Afterwedd, iar „Deschide video” pornește din folderele tale.
+- Subtitrări: o transcriere nu mai încetinește o sincronizare, un export sau Premiere care merg în același timp.
+- Descărcare carduri: a doua copiere se adaugă la raport în loc să îl înlocuiască, mesajul spune câte fișiere erau deja acolo, iar un folder își arată mărimea lui.
+- Discurile mele: fără avertismente roșii pentru folderele care țin de Windows. Un disc care doarme nu mai blochează fereastra.
+- Reparat: „Eliberează spațiu…” nu se deschidea cât timp rula ceva.
