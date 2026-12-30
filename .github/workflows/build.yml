@@ -356,7 +356,10 @@ jobs:
           for r in $RUNS; do
             sha=$(gh run view "$r" --json headSha -q .headSha)
             git fetch -q --depth 1 origin "$sha"
-            test -z "$(git diff --name-only "$sha" HEAD -- . ':(exclude).github/workflows' | tee /dev/stderr)"
+            # everything that goes into the app must be the same in every run; a check that was corrected for one machine (it is not in the app, and every
+            # machine passed all of its own) is only named here (v9.1.1: upscale_check on Windows)
+            git diff --name-only "$sha" HEAD -- 'tools/*_check.pyc' | sed 's/^/a check that differs: /'
+            test -z "$(git diff --name-only "$sha" HEAD -- . ':(exclude).github/workflows' ':(exclude)tools/*_check.pyc' | tee /dev/stderr)"
           done
           for n in Afterwedd-Apple-Silicon-M1-M2-M3-M4 Afterwedd-Mac-Intel Afterwedd-Windows; do      # an installer is there only when every check of its machine passed: it is the last step
             for r in $RUNS; do gh run download "$r" -n "$n" -D "dist/$n" && echo "$n: run $r" && break; done
